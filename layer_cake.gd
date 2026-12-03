@@ -13,7 +13,7 @@ func var_setup():
 
 func take_damage(damage: DamageParams):
 	super(damage)
-	if hp < max_hp/2 and tall:
+	if hp < max_hp / 2 and tall:
 		speed = 30
 		tall = false
 		sprite.set_animation("idle_short")
