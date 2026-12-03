@@ -48,23 +48,29 @@ func _physics_process(_delta: float):
 		update_path()
 	
 	if target != null and moving:	
-		direction = global_position.direction_to(target)
-		
-		velocity = direction * speed
-		move_and_slide()
-		
-		if global_position.distance_to(target) <= reach_deadband:
-			moving = false
+		move()
 		
 	elif path != null and len(path) > 0:
-		#Sees if the target we just reached is on the path
-		if Vector2i(path[0]) == target:
-			path.remove_at(0)
-		#Sees if there's another target to reach
-		if len(path) > 0:
-			target = path[0]
-			#print(target)
-			moving = true
+		pathfind()
+		
+func move():
+	direction = global_position.direction_to(target)
+		
+	velocity = direction * speed
+	move_and_slide()
+		
+	if global_position.distance_to(target) <= reach_deadband:
+		moving = false
+
+func pathfind():
+	#Sees if the target we just reached is on the path
+	if Vector2i(path[0]) == target:
+		path.remove_at(0)
+	#Sees if there's another target to reach
+	if len(path) > 0:
+		target = path[0]
+		#print(target)
+		moving = true
 
 func collision_shape_setup():
 	shape = CircleShape2D.new()
