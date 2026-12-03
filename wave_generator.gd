@@ -26,5 +26,5 @@ func generate_wave(points: int):
 			
 func summon_wave():
 	for enemy in wave:
-		get_parent().add_child(enemy)
+		get_parent().add_child.call_deferred(enemy)
 		await get_tree().create_timer(spawning_delay).timeout
