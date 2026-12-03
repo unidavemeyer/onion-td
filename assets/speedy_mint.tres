@@ -1,0 +1,42 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cnrbfpshsh334"]
+
+[ext_resource type="Texture2D" uid="uid://cvlm0xwcyyu6e" path="res://assets/speedy_mint.png" id="1_v0n1i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uoxdv"]
+atlas = ExtResource("1_v0n1i")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37xv2"]
+atlas = ExtResource("1_v0n1i")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5tfw"]
+atlas = ExtResource("1_v0n1i")
+region = Rect2(16, 0, 16, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uoxdv")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37xv2")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s5tfw")
+}],
+"loop": 1,
+"name": &"zoom",
+"speed": 5.0
+}]
