@@ -26,5 +26,6 @@ func generate_wave(points: int):
 			
 func summon_wave():
 	for enemy in wave:
+		#call_deferred makes the debugger less angry
 		get_parent().add_child.call_deferred(enemy)
 		await get_tree().create_timer(spawning_delay).timeout

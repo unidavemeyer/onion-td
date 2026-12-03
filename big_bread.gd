@@ -11,18 +11,9 @@ func var_setup():
 	
 func die():
 	if alive:
-		alive = false
-		collision_shape.queue_free()
-		sprite.set_animation("death")
-		
 		for i in range(0,3):
 			var slice = BreadSlice.new()
 			get_parent().add_child(slice)
 			slice.global_position = Vector2(global_position.x + 10 * (i - 1), global_position.y)
-			slice.path = path
-		
-		moving = false
-		path = []
-		await get_tree().create_timer(death_time).timeout		
-		queue_free()
-	
+			slice.path = path.duplicate()
+		super.die()
