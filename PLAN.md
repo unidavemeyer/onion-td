@@ -5,21 +5,18 @@
     * Feature branch development style with PR's back to main
 
 * Action steps
-    * Note regarding 1:30p second phase meeting (if that works with lunch)
-        * mentor has 2p meeting
-    * Discussion regarding overriding Godot builtin methods
-        * Sounds like this may actually be a somewhat risky proposition
-        * [https://docs.godotengine.org/en/stable/tutorials/best_practices/godot_interfaces.html#accessing-data-or-logic-from-an-object]
-        * We may experiment with this some if desired, but at present, it sounds better to avoid
-    * Phase 2 tower work queue:
-        * pepper tower - projectile - single target, fast, small damage, scattershot
-        * need to do review on this PR
-        * REVIEW IN PROGRESS - have projectile.gd remaining to review
-    * Consider Phase 2
-        * are we done? If not, what is missing?
-        * mentor view is that we've accomplished what we needed here and a bit over
-        * if agreed, should tag appropriately once both PRs are merged and behavior is confirmed
-        * AGREED: same as before, once both PRs are merged, mentor will add a tag to the repo
+    * Review 3rd enemy type
+        * bread loaf enemy has been created
+    * historic note regarding UI: it's all plumbing, all the way down
+        * typically getting UI to work reasonably ends up being a lot of hooking random-seeming things together
+    * for some of this work, may be worth considering a formal state machine?
+        * set of named/fixed states: Idle, Set Tower, Move Tower, Place Tower
+        * update logic runs based on current state - helps separate per-state logic from general logic
+        * user actions (or internal logic in states) causes transition from one state to another
+            * typically define a "set state" function which is always called to cause a state change
+        * can also encode special logic to occur on state edges (entry into state, exit from state)
+            * much of this can go in the aforementioned "set state" function
+        * state machines can also be of use to create more complex/interesting enemy behavior!
     * Phase 3 work items:
         * user placement of towers - UI to show options, pick what to place
             * suggest UI is in screen space; could possibly be child of camera so zoom doesn't apply, etc.
@@ -37,8 +34,10 @@
     * Phase 4 work items:
         * currency
             * how do players gain this? defeating enemies? other?
+                * should we consider payment-for-damage model? would allow softer fail perhaps?
             * where (in code) do we track this?
             * where (in ui) do we show this?
+                * can we come up with something on-theme for this? Seasonings? Pots and Pans? Other?
             * how do towers properly deduct from this?
             * planning: how do we balance this? what stats do we need? feels like data is important before just diving in...
         * life
@@ -46,6 +45,7 @@
             * where (in code) do we track this?
             * where (in ui) do we show this?
             * how do enemies properly deduct from this?
+                * likely need a destination area -- enemies that get here unspawn but do life damage
     * Phase 5 work status:
         * Goal: 6-ish towers - adjust? keep?
         * Goal: 3-ish enemies - adjust? keep?
@@ -113,7 +113,7 @@
         * General object finding, interfaces, etc.
         * General organization in Godot
             * area 2d may be helpful
-    * Phase 2 - moving enemy, single, fixed tower, verify behaviors
+    * COMPLETE - Phase 2 - moving enemy, single, fixed tower, verify behaviors
         * Moving mob setup
             * Consider gridded approach and how path finding and path following work in such a model
         * Add second/nth fixed towers for additional testing
@@ -123,6 +123,29 @@
     * Phase 4 - currency and life
     * Phase 5 - any remaining items for minimum viable product
     * Phase 6 - plan for playtesting (tbd what items ultimately go here)
+
+# Progress 2026-11-19
+
+* Action steps
+    * Note regarding 1:30p second phase meeting (if that works with lunch)
+        * mentor has 2p meeting
+    * For this afternoon: project plan docs for signatures
+        * probablay need to handle these for school stuff
+        * DONE
+    * Discussion regarding overriding Godot builtin methods
+        * Sounds like this may actually be a somewhat risky proposition
+        * [https://docs.godotengine.org/en/stable/tutorials/best_practices/godot_interfaces.html#accessing-data-or-logic-from-an-object]
+        * We may experiment with this some if desired, but at present, it sounds better to avoid
+    * Phase 2 tower work queue:
+        * pepper tower - projectile - single target, fast, small damage, scattershot
+        * need to do review on this PR
+        * DONE
+    * Consider Phase 2
+        * are we done? If not, what is missing?
+        * mentor view is that we've accomplished what we needed here and a bit over
+        * if agreed, should tag appropriately once both PRs are merged and behavior is confirmed
+        * AGREED: same as before, once both PRs are merged, mentor will add a tag to the repo
+        * DONE: rm-phase-2
 
 # Progress 2026-11-12
 
@@ -210,7 +233,7 @@
         * Are we basically done?
         * Suggest we label/tag/whatever this in git for progress checking/history/etc.
             * Mentor to get this taken care of after current PR goes through
-        * DONE - tag added to repository
+        * DONE - tag added to repository - rm-phase-1
 
 # Progress 2026-10-29
 
