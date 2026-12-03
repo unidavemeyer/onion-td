@@ -1,6 +1,6 @@
 [gd_resource type="AtlasTexture" format=3 uid="uid://dmv73wuhrei4c"]
 
-[ext_resource type="Texture2D" uid="uid://tlow7ys216i5" path="res://assets/leh-sploosh.png" id="1_emcp7"]
+[ext_resource type="Texture2D" uid="uid://tlow7ys216i5" path="res://assets/soup_tower.png" id="1_emcp7"]
 
 [resource]
 atlas = ExtResource("1_emcp7")

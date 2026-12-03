@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://6qjyp2xkrvge" path="res://create_debug_scene.gd" id="1_h2yge"]
 [ext_resource type="Script" uid="uid://begjtx5bpl56k" path="res://maps.gd" id="2_lquwl"]
 [ext_resource type="Script" uid="uid://b8swh17ktnyof" path="res://wave_generator.gd" id="4_1bvp3"]
-[ext_resource type="Script" uid="uid://bp8wk67l44wep" path="res://tower_placement.gd" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://bp8wk67l44wep" path="res://user_interface.gd" id="5_lquwl"]
 
 [node name="Main" type="Node2D" unique_id=448929533]
 script = ExtResource("1_h2yge")

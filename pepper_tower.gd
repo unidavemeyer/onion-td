@@ -1,12 +1,8 @@
 class_name PepperTower
 extends Tower
 
-"""The offset of the sprite relative to the hitbox, in pixels"""
-# NOTE: Negative y is up, which is what we need
-var sprite_offset: Vector2 = Vector2(0, -12)
-
 """The effect radius of the tower, in pixels."""
-var attack_radius: int = 80
+static var attack_radius: int = 80
 
 """The Area2D representing the attack area of the tower. Uses attack_radius as its radius."""
 var attack_area: Area2D
@@ -23,24 +19,37 @@ var attack_timer: Timer
 
 """How long the cooldown between attacks should be, in seconds"""
 # BB: Needs balance testing, but that's a later issue
-var attack_cooldown: int = 1
+static var attack_cooldown: int = 1
 
 """The DamageParams object we pass to enemies damaged by the tower"""
-var damage_params: DamageParams = DamageParams.new(1)
+static var damage_params: DamageParams = DamageParams.new(1)
 
 """False if the attack is on cooldown"""
 var attack_ready: bool = true
 
+"""The resource path for the SpriteFrames."""
+# Uses a const, which is both static and can be passed to preload() for compile-time processing
+# NOTE: Even if we add tower upgrades later, this is the one variable that is genuinely a good idea to leave as const.
+# NOTE: We would want want separate consts for alt-sprites anyway; using const here seems harmless.
+const sprite_path = "res://assets/pepper_tower.tres"
+
+"""Get the offset of the sprite relative to the hitbox, in pixels. Calculated from the center of each.."""
+# NOTE: Negative y is up, which is what we need
+static var sprite_offset: Vector2 = Vector2(0, -12)
+
 """The image for the projectile"""
-var projectile_image: CompressedTexture2D = preload("res://assets/pepper.png")
+static var projectile_image: CompressedTexture2D = preload("res://assets/pepper.png")
 
 """The airtime of the projectiles, in seconds"""
-var projectile_airtime: float = 1.5
+static var projectile_airtime: float = 1.5
 
-func _init() -> void:
-	# Creates a Tower with the specific SpriteFrames.
-	sprite_frames = preload("res://assets/pepper_ness_of_doom_and_despair.tres")
-	super(sprite_frames)
+
+
+func _init(build_position: Vector2) -> void:
+	# Set up the requisite variables pre-super-constructor.
+	sprite_frames = preload(sprite_path)
+	
+	super(build_position, sprite_offset)
 	
 	sprite.position += sprite_offset
 	

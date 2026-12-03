@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cac0fdu3pqhdf"
-path="res://.godot/imported/pepper-you-full-of-holes.png-ae8addaf49713796c145c76f71ea6e77.ctex"
+path="res://.godot/imported/pepper_tower.png-b8cef90f379f53c6997aa214da938ae8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pepper-you-full-of-holes.png"
-dest_files=["res://.godot/imported/pepper-you-full-of-holes.png-ae8addaf49713796c145c76f71ea6e77.ctex"]
+source_file="res://assets/pepper_tower.png"
+dest_files=["res://.godot/imported/pepper_tower.png-b8cef90f379f53c6997aa214da938ae8.ctex"]
 
 [params]
 

@@ -1,3 +1,4 @@
+class_name Maps
 extends Node2D
 
 @onready var mapPacked: PackedScene = preload("res://maps/test_map.tscn")
@@ -27,3 +28,7 @@ func get_nearest_tile(position: Vector2) -> Vector2i:
 func get_pixel_position(tile_position: Vector2i) -> Vector2:
 	# Converts tilemap coordinates to local > local to global
 	return map.map_to_local(map.to_global(tile_position))
+
+"""Gets the tile closest to the mouse pointer, and returns its position."""
+func get_hovered_tile() -> Vector2i:
+	return get_nearest_tile(get_global_mouse_position())

@@ -6,14 +6,12 @@ func _ready() -> void:
 		await get_tree().create_timer(0.1).timeout
 	
 	# Creates a soup tower
-	var dbg_tower: SoupTower = SoupTower.new()
+	var dbg_tower: SoupTower = SoupTower.new(Vector2(5, 5))
 	$Towers.add_child(dbg_tower)
-	dbg_tower.move_to($Maps.get_pixel_position(Vector2i(5, 5)))
 	
 	# Creates a pepper tower
-	var dbg_tower2: PepperTower = PepperTower.new()
+	var dbg_tower2: PepperTower = PepperTower.new(Vector2(4, 3))
 	$Towers.add_child(dbg_tower2)
-	dbg_tower2.move_to($Maps.get_pixel_position(Vector2i(4, 3)))
 	
 	# Creates a basic enemy
 	#var dbg_enemy: Enemy = FastEnemy.new()
