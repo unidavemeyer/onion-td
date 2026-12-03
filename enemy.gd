@@ -121,10 +121,10 @@ func update_path():
 	
 func get_path_tiles():
 	var maps = get_node("/root/Main/Maps")
-	var squares = []
-	for vector in path:
-		squares.append(maps.get_nearest_tile(vector))
-	return squares
+	var tiles = []
+	for pos in path:
+		tiles.append(maps.get_nearest_tile(pos))
+	return tiles
 
 func get_predicted_position(seconds: float):
 	var remaining_time = seconds
