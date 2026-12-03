@@ -51,7 +51,7 @@ func _physics_process(_delta: float):
 		move()
 		
 	elif path != null and len(path) > 0:
-		pathfind()
+		advance_path()
 		
 func move():
 	direction = global_position.direction_to(target)
@@ -62,7 +62,7 @@ func move():
 	if global_position.distance_to(target) <= reach_deadband:
 		moving = false
 
-func pathfind():
+func advance_path():
 	#Sees if the target we just reached is on the path
 	if Vector2i(path[0]) == target:
 		path.remove_at(0)

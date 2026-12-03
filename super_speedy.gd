@@ -2,7 +2,6 @@ class_name SuperSpeedy
 extends Enemy
 
 var stopped: bool = false
-var last_direction: Vector2
 
 func var_setup():
 	self.speed = 75
@@ -12,9 +11,11 @@ func var_setup():
 	self.frames = preload("res://assets/speedy_mint.tres")
 	self.point_cost = 3
 
-func pathfind():
+#BB: might be a little fragile, but it works for now
+func advance_path():
 	if !stopped:
 		super()
+		#BB: we may want to avoid using != on a vector
 		if direction != global_position.direction_to(target):
 			sprite.set_animation("idle")
 			moving = false
