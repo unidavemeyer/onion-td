@@ -34,8 +34,10 @@
     * Phase 4 work items:
         * currency
             * how do players gain this? defeating enemies? other?
+                * should we consider payment-for-damage model? would allow softer fail perhaps?
             * where (in code) do we track this?
             * where (in ui) do we show this?
+                * can we come up with something on-theme for this? Seasonings? Pots and Pans? Other?
             * how do towers properly deduct from this?
             * planning: how do we balance this? what stats do we need? feels like data is important before just diving in...
         * life
@@ -43,6 +45,7 @@
             * where (in code) do we track this?
             * where (in ui) do we show this?
             * how do enemies properly deduct from this?
+                * likely need a destination area -- enemies that get here unspawn but do life damage
     * Phase 5 work status:
         * Goal: 6-ish towers - adjust? keep?
         * Goal: 3-ish enemies - adjust? keep?
@@ -110,7 +113,7 @@
         * General object finding, interfaces, etc.
         * General organization in Godot
             * area 2d may be helpful
-    * Phase 2 - moving enemy, single, fixed tower, verify behaviors
+    * COMPLETE - Phase 2 - moving enemy, single, fixed tower, verify behaviors
         * Moving mob setup
             * Consider gridded approach and how path finding and path following work in such a model
         * Add second/nth fixed towers for additional testing
