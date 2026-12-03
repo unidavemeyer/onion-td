@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://yivq3e0b7hwu"]
+
+[ext_resource type="Script" uid="uid://cyloepj7h1qgh" path="res://super_speedy.gd" id="1_ejp2i"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1760880666]
+script = ExtResource("1_ejp2i")
