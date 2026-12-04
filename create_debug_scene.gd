@@ -14,6 +14,6 @@ func _ready() -> void:
 	$Towers.add_child(dbg_tower2)
 	
 	# Creates a basic enemy
-	#var dbg_enemy: Enemy = FastEnemy.new()
-	#$Mobs.add_child(dbg_enemy)
-	#dbg_enemy.global_position = $Maps.get_pixel_position(Vector2i(0, 0))
+	var dbg_enemy: Enemy = LayerCake.new()
+	$Mobs.add_child(dbg_enemy)
+	dbg_enemy.global_position = $Maps.get_pixel_position(Vector2i(0, 0))

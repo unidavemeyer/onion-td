@@ -44,24 +44,33 @@ func _ready():
 
 #BB: we might want to refactor this later
 func _physics_process(_delta: float):
-	if target != null and moving:
-		direction = global_position.direction_to(target)
-		
-		velocity = direction * speed
-		move_and_slide()
-		
-		if global_position.distance_to(target) <= reach_deadband:
-			moving = false
+	if Constants.navigation_grid.last_updated_at > path_age_ms:
+		update_path()
+	
+	if target != null and moving:	
+		move()
 		
 	elif path != null and len(path) > 0:
-		#Sees if the target we just reached is on the path
-		if Vector2i(path[0]) == target:
-			path.remove_at(0)
-		#Sees if there's another target to reach
-		if len(path) > 0:
-			target = path[0]
-			#print(target)
-			moving = true
+		advance_path()
+		
+func move():
+	direction = global_position.direction_to(target)
+		
+	velocity = direction * speed
+	move_and_slide()
+		
+	if global_position.distance_to(target) <= reach_deadband:
+		moving = false
+
+func advance_path():
+	#Sees if the target we just reached is on the path
+	if Vector2i(path[0]) == target:
+		path.remove_at(0)
+	#Sees if there's another target to reach
+	if len(path) > 0:
+		target = path[0]
+		#print(target)
+		moving = true
 
 func collision_shape_setup():
 	shape = CircleShape2D.new()
@@ -121,6 +130,14 @@ func update_path():
 	else:
 		await get_tree().create_timer(0.1).timeout
 		update_path()
+	path_age_ms = Time.get_ticks_msec()
+	
+func get_path_tiles():
+	var maps = get_node("/root/Main/Maps")
+	var tiles = []
+	for pos in path:
+		tiles.append(maps.get_nearest_tile(pos))
+	return tiles
 
 func get_predicted_position(seconds: float):
 	var remaining_time = seconds

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bbnm16i3k3b01"]
+
+[ext_resource type="Script" uid="uid://c6ti5dd3dat74" path="res://layer_cake.gd" id="1_5f0ea"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1133762825]
+script = ExtResource("1_5f0ea")

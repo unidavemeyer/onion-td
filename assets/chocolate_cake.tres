@@ -1,0 +1,42 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://y6lkd732f5kv"]
+
+[ext_resource type="Texture2D" uid="uid://b7mpx2c5qujqu" path="res://assets/chocolate_cake.png" id="1_6b3ul"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ygps"]
+atlas = ExtResource("1_6b3ul")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x21j7"]
+atlas = ExtResource("1_6b3ul")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k45r5"]
+atlas = ExtResource("1_6b3ul")
+region = Rect2(16, 0, 16, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ygps")
+}],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x21j7")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k45r5")
+}],
+"loop": 1,
+"name": &"idle_short",
+"speed": 5.0
+}]
