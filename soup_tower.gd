@@ -1,12 +1,8 @@
 class_name SoupTower
 extends Tower
 
-"""The offset of the sprite relative to the hitbox, in pixels"""
-# NOTE: Negative y is up, which is what we need
-var sprite_offset: Vector2 = Vector2(0, -12)
-
 """The effect radius of the tower, in pixels. This tower is AOE, meaning everyone in the area is damaged"""
-var attack_radius: int = 48
+static var attack_radius: int = 48
 
 """The Area2D representing the attack area of the tower. Uses attack_radius as its radius."""
 var attack_area: Area2D
@@ -23,19 +19,32 @@ var attack_timer: Timer
 
 """How long the cooldown between attacks should be, in seconds"""
 # BB: It's an AOE tower, so a long cooldown makes sense, but this may be excessive. Needs balance testing, but that's a later issue
-var attack_cooldown: int = 3
+static var attack_cooldown: int = 3
 
 """The DamageParams object we pass to enemies damaged by the tower"""
 # BB: It has a slow enough cooldown that it should do a good amount of damage. Left it at 2 so that the debug scene can have the tower attack twice, but we should change this later.
-var damage_params: DamageParams = DamageParams.new(2)
+static var damage_params: DamageParams = DamageParams.new(2)
 
 """False if the attack is on cooldown"""
 var attack_ready: bool = true
 
-func _init() -> void:
-	# Creates a Tower with the specific SpriteFrames.
-	sprite_frames = preload("res://assets/soup_tower.tres")
-	super(sprite_frames)
+"""The resource path for the SpriteFrames."""
+# Uses a const, which is both static and can be passed to preload() for compile-time processing
+# NOTE: Even if we add tower upgrades later, this is the one variable that is genuinely a good idea to leave as const.
+# NOTE: We would want want separate consts for alt-sprites anyway; using const here seems harmless.
+const sprite_path = "res://assets/soup_tower.tres"
+
+"""Get the offset of the sprite relative to the hitbox, in pixels. Calculated from the center of each.."""
+# NOTE: Negative y is up, which is what we need
+static var sprite_offset: Vector2 = Vector2(0, -12)
+
+
+
+func _init(build_position: Vector2) -> void:
+	# Set up the requisite variables pre-super-constructor.
+	sprite_frames = preload(sprite_path)
+	
+	super(build_position, sprite_offset)
 	
 	sprite.position += sprite_offset
 	
