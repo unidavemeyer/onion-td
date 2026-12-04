@@ -44,9 +44,6 @@ func _ready():
 
 #BB: we might want to refactor this later
 func _physics_process(_delta: float):
-	if Constants.navigation_grid.last_updated_at > path_age_ms:
-		update_path()
-	
 	if target != null and moving:	
 		move()
 		
@@ -130,7 +127,6 @@ func update_path():
 	else:
 		await get_tree().create_timer(0.1).timeout
 		update_path()
-	path_age_ms = Time.get_ticks_msec()
 	
 func get_path_tiles():
 	var maps = get_node("/root/Main/Maps")
