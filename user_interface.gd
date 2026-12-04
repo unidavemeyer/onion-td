@@ -14,7 +14,6 @@ enum PlacementState {
 }
 
 var placement_state: PlacementState = PlacementState.IDLE
-var last_tested_tile: Vector2i
 
 var tower_dict: Dictionary = {
 	# NOTE: The parentheses are to prevent the keys from being turned into StringNames
@@ -131,14 +130,12 @@ func set_state(state: PlacementState, ...extra_args):
 
 func handle_tower_preview() -> void:
 	var mouse_tile = maps_parent.get_hovered_tile()
-	if mouse_tile != last_tested_tile:
-		var tile_valid = not await Constants.navigation_grid.would_tower_at_prevent_pathing(mouse_tile)
-		# Give users an indicator on whether the tile is valid
-		if tile_valid:
-			preview_sprite.self_modulate = Color(0, 1, 0, 0.5)
-		else:
-			preview_sprite.self_modulate = Color(1, 0, 0, 0.5)
-		last_tested_tile = mouse_tile
+	var tile_valid = await Constants.navigation_grid.is_tower_position_valid(mouse_tile)
+	# Give users an indicator on whether the tile is valid
+	if tile_valid:
+		preview_sprite.self_modulate = Color(0, 1, 0, 0.5)
+	else:
+		preview_sprite.self_modulate = Color(1, 0, 0, 0.5)
 	preview_sprite.global_position = maps_parent.get_pixel_position(mouse_tile) + sprite_offset
 
 func place_tower() -> void:
@@ -147,6 +144,6 @@ func place_tower() -> void:
 	
 	var mouse_tile: Vector2i = maps_parent.get_hovered_tile()
 	
-	if not await Constants.navigation_grid.would_tower_at_prevent_pathing(mouse_tile):
+	if await Constants.navigation_grid.is_tower_position_valid(mouse_tile):
 		var tower: Tower = selected_tower.new(mouse_tile)
 		tower_parent.add_child(tower)

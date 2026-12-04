@@ -5,6 +5,7 @@ var is_ready: bool = false
 
 var cell_size: Vector2i = Vector2i(32, 32)
 var astar_grid: AStarGrid2D = AStarGrid2D.new()
+var test_grid: AStarGrid2D = AStarGrid2D.new()
 var grid_size: Vector2i
 
 var path_start_cell: Vector2i = Vector2i(0, 0)
@@ -25,15 +26,20 @@ func setup(grid_size: Vector2i = Vector2i(10, 10)):
 	self.grid_size = grid_size
 	astar_grid.size = grid_size
 	astar_grid.cell_size = cell_size
+	test_grid.size = grid_size
+	test_grid.cell_size = cell_size
 	
 	#Makes the pathfinding target the center of each square
 	@warning_ignore("integer_division")
 	astar_grid.offset = cell_size / 2
+	test_grid.offset = cell_size / 2
 	
 	#Allows it to move diagonally unless it is blocked by two towers
 	astar_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	test_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	#NOTE: AStarGrid2D.update() resets all tile data, and thus we don't need to reset tiles
 	astar_grid.update()
+	test_grid.update()
 	
 	update_path()
 	is_ready = true
@@ -42,8 +48,10 @@ func set_grid_size(grid_size: Vector2i):
 	is_ready = false
 	self.grid_size = grid_size
 	astar_grid.size = grid_size
+	test_grid.size = grid_size
 	#BB: this will reset all tile data, including impassability. Make sure to do this BEFORE constructing towers
 	astar_grid.update()
+	test_grid.update()
 	update_path()
 	is_ready = true
 
@@ -61,12 +69,15 @@ func update_path():
 		enemy.update_path()
 
 """Checks whether a tower placed at a certain position would outright prevent pathfinding."""
-# NOTE: Also returns false if an enemy is inside that tile (which is good behavior) since that would also technically invalidate the path.
-func would_tower_at_prevent_pathing(tower_position: Vector2i):
-	if not astar_grid.is_in_boundsv(tower_position):
-		return true
+# NOTE: Also automatically returns false if an enemy is inside that tile since that would also technically invalidate the path.
+func is_tower_position_valid(tower_position: Vector2i):
+	# If it's off the map, then we should deny it
+	if not test_grid.is_in_boundsv(tower_position):
+		return false
+	if test_grid.is_point_solid(tower_position):
+		return false
 	
-	astar_grid.set_point_solid(tower_position, true)
+	test_grid.set_point_solid(tower_position, true)
 	
 	if not maps_parent or not enemy_parent:
 		await get_needed_nodes()
@@ -76,21 +87,21 @@ func would_tower_at_prevent_pathing(tower_position: Vector2i):
 			continue
 		
 		var starting_tile: Vector2i = maps_parent.get_nearest_tile(enemy.global_position)
-		if not astar_grid.is_in_boundsv(starting_tile):
+		if not test_grid.is_in_boundsv(starting_tile):
 			continue
-		var test_path = astar_grid.get_point_path(starting_tile, path_end_cell)
+		var test_path = test_grid.get_point_path(starting_tile, path_end_cell)
 		if not len(test_path) > 0:
-			astar_grid.set_point_solid(tower_position, false)
-			return true
+			test_grid.set_point_solid(tower_position, false)
+			return false
 	
 	# Test the default path as well
-	var test_path = astar_grid.get_point_path(path_start_cell, path_end_cell)
+	var test_path = test_grid.get_point_path(path_start_cell, path_end_cell)
 	if not len(test_path) > 0:
-		astar_grid.set_point_solid(tower_position, false)
-		return true
+		test_grid.set_point_solid(tower_position, false)
+		return false
 	
-	astar_grid.set_point_solid(tower_position, false)
-	return false
+	test_grid.set_point_solid(tower_position, false)
+	return true
 
 func get_generic_path():
 	#BB: should we have a less expensive option?
@@ -104,12 +115,14 @@ func disable_tile(tile_position: Vector2i):
 	# NOTE: Solid = true means non-navigable
 	# NOTE: We don't want to run update() since that resets tile data
 	astar_grid.set_point_solid(tile_position, true)
+	test_grid.set_point_solid(tile_position, true)
 	update_path()
 
 func enable_tile(tile_position: Vector2i):
 	# NOTE: Solid = true means non-navigable
 	# NOTE: We don't want to run update() since that resets tile data
 	astar_grid.set_point_solid(tile_position, false)
+	test_grid.set_point_solid(tile_position, false)
 	update_path()
 
 """Gets the two nodes we need for logic"""
