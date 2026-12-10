@@ -41,7 +41,7 @@ func move_to_cell(cell: Vector2i):
 	# However, if the node is ready, then init and this functon have already long since run and the tower is already in position
 	if is_node_ready():
 		maps = get_node("/root/Main/Maps")
-		cell_position = maps.get_nearest_tile(global_position)
+		cell_position = maps.get_nearest_cell(global_position)
 		Constants.navigation_grid.enable_tile(cell_position)
 	else:
 		await ready

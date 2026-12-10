@@ -131,7 +131,7 @@ func set_state(state: PlacementState, ...extra_args):
 # --- Tower placement ---
 
 func handle_tower_preview() -> void:
-	var mouse_tile = maps_parent.get_hovered_tile()
+	var mouse_tile = maps_parent.get_hovered_cell()
 	var tile_valid = await Constants.navigation_grid.is_tower_cell_valid(mouse_tile)
 	# Give users an indicator on whether the tile is valid
 	if tile_valid:
@@ -144,7 +144,7 @@ func place_tower() -> void:
 	if not selected_tower is GDScript:
 		push_error("Attempted to place tower without a valid tower selected!")
 	
-	var mouse_tile: Vector2i = maps_parent.get_hovered_tile()
+	var mouse_tile: Vector2i = maps_parent.get_hovered_cell()
 	
 	if await Constants.navigation_grid.is_tower_cell_valid(mouse_tile):
 		var tower: Tower = selected_tower.new(mouse_tile)

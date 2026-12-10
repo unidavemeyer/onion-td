@@ -121,7 +121,7 @@ func update_path():
 			# We could test in the nav grid whether a path needs to be computed
 			path = nav_grid.get_generic_path()
 		else:
-			var current_cell = maps_parent.get_nearest_tile(global_position)
+			var current_cell = maps_parent.get_nearest_cell(global_position)
 			path = nav_grid.get_unique_path(current_cell)
 			if len(path) > 1:
 				if path[0] == maps_parent.get_pixel_position(current_cell):
@@ -140,7 +140,7 @@ func get_path_tiles():
 	var maps = get_node("/root/Main/Maps")
 	var tiles = []
 	for pos in path:
-		tiles.append(maps.get_nearest_tile(pos))
+		tiles.append(maps.get_nearest_cell(pos))
 	return tiles
 
 func get_predicted_position(seconds: float):

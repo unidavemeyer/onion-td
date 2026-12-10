@@ -98,7 +98,7 @@ func do_all_enemies_have_paths():
 		if not enemy.alive:
 			continue
 		
-		var current_cell: Vector2i = maps_parent.get_nearest_tile(enemy.global_position)
+		var current_cell: Vector2i = maps_parent.get_nearest_cell(enemy.global_position)
 		if not does_path_exist_from(current_cell):
 			return false
 	
