@@ -65,6 +65,8 @@ func update_path():
 		# NOTE: The wave generator is a child of the enemy parent node
 		if not enemy is Enemy:
 			continue
+		if not enemy.alive:
+			continue
 		
 		enemy.update_path()
 
@@ -84,6 +86,8 @@ func is_tower_position_valid(tower_position: Vector2i):
 	
 	for enemy in enemy_parent.get_children():
 		if not enemy is Enemy:
+			continue
+		if not enemy.alive:
 			continue
 		
 		var starting_tile: Vector2i = maps_parent.get_nearest_tile(enemy.global_position)
