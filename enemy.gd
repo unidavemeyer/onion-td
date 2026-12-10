@@ -18,7 +18,7 @@ var path: PackedVector2Array
 var moving: bool = false
 #Uses ciel to ensure that it's not too small
 var reach_deadband: int = 5
-var target: Vector2i
+var target: Vector2
 var direction: Vector2
 
 #Collision_shape vars
@@ -49,7 +49,7 @@ func _physics_process(_delta: float):
 		
 	elif path != null and len(path) > 0:
 		advance_path()
-		
+	
 func move():
 	direction = global_position.direction_to(target)
 		
@@ -61,7 +61,7 @@ func move():
 
 func advance_path():
 	#Sees if the target we just reached is on the path
-	if Vector2i(path[0]) == target:
+	if Vector2(path[0]) == target:
 		path.remove_at(0)
 	#Sees if there's another target to reach
 	if len(path) > 0:
@@ -77,8 +77,8 @@ func collision_shape_setup():
 	add_child(collision_shape)
 	# Sets it as being detectable by towers
 	set_collision_layer_value(Constants.enemy_collision_layer, true)
-	# Makes sure enemies don't bump
-	# NOTE: Have to use layer here, not mask, otherwise towers aren't solid for them
+	# Makes sure enemies don't bump into each other but will still collide with towers
+	# NOTE: ground_collision_layer is layer 1 and defaults to being enabled for both mask and layer
 	set_collision_layer_value(Constants.ground_collision_layer, false)
 
 func sprite_setup():
@@ -117,14 +117,22 @@ func update_path():
 	var nav_grid: NavGrid = Constants.navigation_grid
 	if nav_grid.is_ready:
 		if path == null:
+			# BB: Would we want to move this into get_unique path to simplify this function?
+			# We could test in the nav grid whether a path needs to be computed
 			path = nav_grid.get_generic_path()
 		else:
-			path = nav_grid.get_unique_path(maps_parent.get_nearest_tile(global_position))
+			var current_cell = maps_parent.get_nearest_tile(global_position)
+			path = nav_grid.get_unique_path(current_cell)
 			if len(path) > 1:
-				# This was causing enemies to run to the center of their current tile before proceeding on.
-				path.remove_at(0) 
+				if path[0] == maps_parent.get_pixel_position(current_cell):
+					# This was causing enemies to run to the center of their current tile before proceeding on.
+					# BB: May not deal with edge cases; potentially fragile.
+					path.remove_at(0) 
 				target = path[0]
+			else:
+				push_error("Returned path with 1 or less targets!!")
 	else:
+		# BB: This only runs through the _ready() path. Should we make the navgrid ALWAYS responsible for the enemies?
 		await get_tree().create_timer(0.1).timeout
 		update_path()
 	
@@ -143,6 +151,7 @@ func get_predicted_position(seconds: float):
 	
 	# If there is no path then you're almost certainly not moving
 	if segment_target == null:
+		push_warning("Tried to get predicted path on a stationary target!")
 		return global_position
 	
 	var iteration_failsafe: int = 0

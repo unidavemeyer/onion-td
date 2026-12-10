@@ -33,7 +33,7 @@ var attack_ready: bool = true
 # NOTE: We would want want separate consts for alt-sprites anyway; using const here seems harmless.
 const sprite_path = "res://assets/pepper_tower.tres"
 
-"""Get the offset of the sprite relative to the hitbox, in pixels. Calculated from the center of each.."""
+"""Get the offset of the sprite relative to the hitbox, in pixels. Calculated from the center of each."""
 # NOTE: Negative y is up, which is what we need
 static var sprite_offset: Vector2 = Vector2(0, -12)
 
@@ -45,11 +45,11 @@ static var projectile_airtime: float = 1.5
 
 
 
-func _init(build_position: Vector2) -> void:
+func _init(build_cell: Vector2i) -> void:
 	# Set up the requisite variables pre-super-constructor.
 	sprite_frames = preload(sprite_path)
 	
-	super(build_position, sprite_offset)
+	super(build_cell, sprite_offset)
 	
 	sprite.position += sprite_offset
 	

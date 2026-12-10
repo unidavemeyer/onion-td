@@ -10,7 +10,7 @@ var button_group: ButtonGroup = ButtonGroup.new()
 
 enum PlacementState {
 	IDLE,
-	PLACING
+	PLACING,
 }
 
 var placement_state: PlacementState = PlacementState.IDLE
@@ -24,21 +24,23 @@ var tower_dict: Dictionary = {
 var preview_sprite: AnimatedSprite2D = AnimatedSprite2D.new()
 var sprite_offset: Vector2 = Vector2(0, 0)
 
+var button_size: Vector2 = Vector2(96, 96)
+
 
 
 # --- Setup functions for the UI ---
 
 func _ready() -> void:
 	# Make sure the buttons don't overlap
-	var button_offset = Vector2(0, 0)
+	var button_pos = Vector2i.ZERO
 	
 	# NOTE: Unlike Python, I can't just say "for key, value in dictionary"
 	for tower in tower_dict:
 		var button = create_button(tower_dict[tower], tower)
-		button.position += button_offset
+		button.position = button_pos
 		add_child(button)
 		buttons.append(button)
-		button_offset += Vector2(96, 0)
+		button_pos.x += button_size.x
 	
 	# Needs to be a child of the tower parent, because the camera zoom doesn't apply to the CanvasLayer and thus we encounter sizing and space problems
 	tower_parent.add_child(preview_sprite)
@@ -53,7 +55,7 @@ func create_button(texture: Texture, tower_type: GDScript) -> Button:
 	# Set up positioning etc. for a 48x32 texture (standard for our towers)
 	button.icon = texture
 	button.expand_icon = true
-	button.size = Vector2i(96, 96)
+	button.size = button_size
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.toggle_mode = true
 	button.button_group = button_group
@@ -130,7 +132,7 @@ func set_state(state: PlacementState, ...extra_args):
 
 func handle_tower_preview() -> void:
 	var mouse_tile = maps_parent.get_hovered_tile()
-	var tile_valid = await Constants.navigation_grid.is_tower_position_valid(mouse_tile)
+	var tile_valid = await Constants.navigation_grid.is_tower_cell_valid(mouse_tile)
 	# Give users an indicator on whether the tile is valid
 	if tile_valid:
 		preview_sprite.self_modulate = Color(0, 1, 0, 0.5)
@@ -144,6 +146,6 @@ func place_tower() -> void:
 	
 	var mouse_tile: Vector2i = maps_parent.get_hovered_tile()
 	
-	if await Constants.navigation_grid.is_tower_position_valid(mouse_tile):
+	if await Constants.navigation_grid.is_tower_cell_valid(mouse_tile):
 		var tower: Tower = selected_tower.new(mouse_tile)
 		tower_parent.add_child(tower)
