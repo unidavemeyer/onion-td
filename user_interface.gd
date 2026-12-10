@@ -34,7 +34,7 @@ var sprite_offset: Vector2 = Vector2(0, 0)
 
 func _ready() -> void:
 	# Make sure the buttons don't overlap
-	var button_offset = Vector2(0, 0)
+	var button_offset = Vector2(0, 25)
 	
 	# NOTE: Unlike Python, I can't just say "for key, value in dictionary"
 	for tower in tower_dict:
@@ -55,7 +55,7 @@ func _ready() -> void:
 	# Make it transparent
 	preview_sprite.self_modulate.a = 0.5
 	
-	money_display.set_text(str(money))
+	update_money()
 	add_child(money_display)
 
 func create_button(texture: Texture, tower_type: GDScript) -> Button:
@@ -142,6 +142,11 @@ func set_state(state: PlacementState, ...extra_args):
 func handle_tower_preview() -> void:
 	var mouse_tile = maps_parent.get_hovered_tile()
 	var tile_valid = await Constants.navigation_grid.is_tower_position_valid(mouse_tile)
+	
+	#If the tile is valid, checking for affordability
+	if tile_valid && selected_tower is GDScript:
+		tile_valid = money > selected_tower.new(Vector2i.ZERO).cost
+		
 	# Give users an indicator on whether the tile is valid
 	if tile_valid:
 		preview_sprite.self_modulate = Color(0, 1, 0, 0.5)
@@ -161,10 +166,13 @@ func place_tower() -> void:
 			tower_parent.add_child(tower)
 			spend_money(tower.cost)
 
+func update_money():
+	money_display.set_text("Money: " + str(money))
+
 func spend_money(cost: int):
 	money -= cost
-	money_display.set_text(str(money))
+	update_money()
 	
 func earn_money(cost: int):
 	money += cost
-	money_display.set_text(str(money))
+	update_money()
