@@ -31,7 +31,7 @@ var shape: CircleShape2D
 var sprite: AnimatedSprite2D
 var frames: SpriteFrames
 
-var path_age_ms: float = 0
+@onready var maps_parent: Maps = $/root/Main/Maps
 
 func _init():
 	#print("enemy_init ran! Whoohoo!")
@@ -44,9 +44,6 @@ func _ready():
 
 #BB: we might want to refactor this later
 func _physics_process(_delta: float):
-	if Constants.navigation_grid.last_updated_at > path_age_ms:
-		update_path()
-	
 	if target != null and moving:	
 		move()
 		
@@ -81,7 +78,8 @@ func collision_shape_setup():
 	# Sets it as being detectable by towers
 	set_collision_layer_value(Constants.enemy_collision_layer, true)
 	# Makes sure enemies don't bump
-	set_collision_mask_value(Constants.ground_collision_layer, false)
+	# NOTE: Have to use layer here, not mask, otherwise towers aren't solid for them
+	set_collision_layer_value(Constants.ground_collision_layer, false)
 
 func sprite_setup():
 	sprite = AnimatedSprite2D.new()
@@ -118,12 +116,17 @@ func die():
 func update_path():
 	var nav_grid: NavGrid = Constants.navigation_grid
 	if nav_grid.is_ready:
-		path = nav_grid.get_point_path()
-		#print("We have a path! It's", path)
+		if path == null:
+			path = nav_grid.get_generic_path()
+		else:
+			path = nav_grid.get_unique_path(maps_parent.get_nearest_tile(global_position))
+			if len(path) > 1:
+				# This was causing enemies to run to the center of their current tile before proceeding on.
+				path.remove_at(0) 
+				target = path[0]
 	else:
 		await get_tree().create_timer(0.1).timeout
 		update_path()
-	path_age_ms = Time.get_ticks_msec()
 	
 func get_path_tiles():
 	var maps = get_node("/root/Main/Maps")
