@@ -31,6 +31,8 @@ var shape: CircleShape2D
 var sprite: AnimatedSprite2D
 var frames: SpriteFrames
 
+var bounty: int
+
 @onready var maps_parent: Maps = $/root/Main/Maps
 
 func _init():
@@ -104,6 +106,7 @@ func die():
 	#BB: do towers target dead enemies?
 	if alive:
 		alive = false
+		$"/root/Main/UserInterface".earn_money(bounty)
 		collision_shape.queue_free()
 		sprite.set_animation("death")
 		#BB: can we just stop physics updates?

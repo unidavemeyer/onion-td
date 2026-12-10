@@ -10,6 +10,7 @@ func var_setup():
 	self.radius = 10
 	self.frames = preload("res://assets/speedy_mint.tres")
 	self.point_cost = 3
+	self.bounty = 3
 
 #BB: might be a little fragile, but it works for now
 func advance_path():

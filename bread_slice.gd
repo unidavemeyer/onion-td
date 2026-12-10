@@ -8,3 +8,4 @@ func var_setup():
 	self.radius = 10
 	self.frames = preload("res://assets/evil_and_intimidating_bread.tres")
 	self.point_cost = 1
+	self.bounty = 1

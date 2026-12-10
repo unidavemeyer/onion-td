@@ -8,6 +8,9 @@ var button_group: ButtonGroup = ButtonGroup.new()
 @onready var tower_parent: Node2D = $/root/Main/Towers
 @onready var maps_parent: Maps = $/root/Main/Maps
 
+var money: int = 20
+var money_display: Label = Label.new()
+
 enum PlacementState {
 	IDLE,
 	PLACING
@@ -46,6 +49,9 @@ func _ready() -> void:
 	preview_sprite.hide()
 	# Make it transparent
 	preview_sprite.self_modulate.a = 0.5
+	
+	money_display.set_text(str(money))
+	add_child(money_display)
 
 func create_button(texture: Texture, tower_type: GDScript) -> Button:
 	var button: Button = Button.new()
@@ -146,4 +152,14 @@ func place_tower() -> void:
 	
 	if await Constants.navigation_grid.is_tower_position_valid(mouse_tile):
 		var tower: Tower = selected_tower.new(mouse_tile)
-		tower_parent.add_child(tower)
+		if tower.cost <= money:
+			tower_parent.add_child(tower)
+			spend_money(tower.cost)
+
+func spend_money(cost: int):
+	money -= cost
+	money_display.set_text(str(money))
+	
+func earn_money(cost: int):
+	money += cost
+	money_display.set_text(str(money))

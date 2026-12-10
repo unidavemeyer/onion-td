@@ -12,6 +12,7 @@ static var tower_size: Vector2i = Vector2i(32, 32)
 var sprite: AnimatedSprite2D
 var sprite_frames: SpriteFrames
 
+var cost: int = 4
 
 
 func _init(build_position: Vector2, sprite_offset: Vector2i = Vector2i(0, 0)) -> void:
