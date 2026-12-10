@@ -19,3 +19,4 @@ func take_damage(damage: DamageParams):
 		speed = 30
 		tall = false
 		sprite.set_animation("idle_short")
+		give_money(l1_shorten_bounty)
