@@ -10,6 +10,7 @@ var button_group: ButtonGroup = ButtonGroup.new()
 
 var money: int = 20
 var money_display: Label = Label.new()
+var price_tag_offset: Vector2 = Vector2(15,25)
 
 enum PlacementState {
 	IDLE,
@@ -41,6 +42,10 @@ func _ready() -> void:
 		button.position += button_offset
 		add_child(button)
 		buttons.append(button)
+		var price_tag = Label.new()
+		price_tag.position = button_offset + button.size - price_tag_offset
+		price_tag.set_text(str(tower.new(Vector2i.ZERO).cost))
+		add_child(price_tag)
 		button_offset += Vector2(96, 0)
 	
 	# Needs to be a child of the tower parent, because the camera zoom doesn't apply to the CanvasLayer and thus we encounter sizing and space problems
