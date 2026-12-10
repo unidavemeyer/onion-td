@@ -26,6 +26,8 @@ var sprite_offset: Vector2 = Vector2(0, 0)
 
 var button_size: Vector2 = Vector2(96, 96)
 
+const valid_cell_color: Color = Color(0, 1, 0, 0.5)
+const invalid_cell_color: Color = Color(1, 0, 0, 0.5)
 
 
 # --- Setup functions for the UI ---
@@ -114,6 +116,8 @@ func set_state(state: PlacementState, ...extra_args):
 			# We want the tower to be a class so we can call .new() on it in other functions
 			if not tower is GDScript:
 				push_error("Tried to start placing with an undefined tower!")
+				# NOTE: We don't actually change states here; we intentionally skip the state change at the end.
+				return
 			else:
 				selected_tower = tower
 				sprite_offset = tower.sprite_offset
@@ -135,14 +139,15 @@ func handle_tower_preview() -> void:
 	var tile_valid = await Constants.navigation_grid.is_tower_cell_valid(mouse_tile)
 	# Give users an indicator on whether the tile is valid
 	if tile_valid:
-		preview_sprite.self_modulate = Color(0, 1, 0, 0.5)
+		preview_sprite.self_modulate = valid_cell_color
 	else:
-		preview_sprite.self_modulate = Color(1, 0, 0, 0.5)
+		preview_sprite.self_modulate = invalid_cell_color
 	preview_sprite.global_position = maps_parent.get_pixel_position(mouse_tile) + sprite_offset
 
 func place_tower() -> void:
 	if not selected_tower is GDScript:
 		push_error("Attempted to place tower without a valid tower selected!")
+		return
 	
 	var mouse_tile: Vector2i = maps_parent.get_hovered_tile()
 	
