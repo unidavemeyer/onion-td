@@ -5,18 +5,18 @@
     * Feature branch development style with PR's back to main
 
 * Action steps
-    * Review 3rd enemy type
-        * bread loaf enemy has been created
-    * historic note regarding UI: it's all plumbing, all the way down
-        * typically getting UI to work reasonably ends up being a lot of hooking random-seeming things together
-    * for some of this work, may be worth considering a formal state machine?
-        * set of named/fixed states: Idle, Set Tower, Move Tower, Place Tower
-        * update logic runs based on current state - helps separate per-state logic from general logic
-        * user actions (or internal logic in states) causes transition from one state to another
-            * typically define a "set state" function which is always called to cause a state change
-        * can also encode special logic to occur on state edges (entry into state, exit from state)
-            * much of this can go in the aforementioned "set state" function
-        * state machines can also be of use to create more complex/interesting enemy behavior!
+    * Exhibition discussion
+        * Scheduled with both advisors for 1/14 from 1:40-2:20
+        * Planning for this to be a combined exhibition since both working on a single project
+        * Mentor expects to attend in person (woo!)
+        * Any content/decisions/discussion we need to have to prep for that? Or premature?
+        * Also worth noting: Can view nearly 100 commits (!!) on github for the project, which is _awesome_
+    * Note regarding 11a meeting for mentor
+        * Can reschedule that if we need to be reviewing at that point, but would be good to know if that's likely the case ahead
+        * Given PR is ready, suggest 11 a.m. stop point anyway -- will be a lot of review if still going at that point!
+    * Review Tower Placement
+        * PR is in place, so assume this is ready to go
+        * related: next steps?
     * Phase 3 work items:
         * user placement of towers - UI to show options, pick what to place
             * suggest UI is in screen space; could possibly be child of camera so zoom doesn't apply, etc.
@@ -50,12 +50,19 @@
         * Goal: 6-ish towers - adjust? keep?
         * Goal: 3-ish enemies - adjust? keep?
         * Goal: 2-ish maps
+            * we don't have these yet
+            * may need to plan some stuff out regarding map authoring
+                * ex: blocked tiles
+                * ex: forced open (unbuildable) tiles
+                * ex: different start/end locations for enemies
         * grid pathing working
         * enemy waves working
         * input methods working
         * currency working
         * life working (end of game)
         * basic UI in place
+            * intro/start UI?
+            * level select UI?
         * is there anything missing from this list?
     * Phase 6 work status:
         * telemetry integrated
@@ -123,6 +130,29 @@
     * Phase 4 - currency and life
     * Phase 5 - any remaining items for minimum viable product
     * Phase 6 - plan for playtesting (tbd what items ultimately go here)
+
+# Progress 2026-12-03
+
+* Action steps
+    * Check on advisor setup - significant disparity between the two?
+        * expectation is everything is fine, would have heard if there were issues
+        * advisors follow different schedules so this isn't an issue
+    * historic note regarding UI: it's all plumbing, all the way down
+        * typically getting UI to work reasonably ends up being a lot of hooking random-seeming things together
+    * for some of this work, may be worth considering a formal state machine?
+        * set of named/fixed states: Idle, Set Tower, Move Tower, Place Tower
+        * update logic runs based on current state - helps separate per-state logic from general logic
+        * user actions (or internal logic in states) causes transition from one state to another
+            * typically define a "set state" function which is always called to cause a state change
+        * can also encode special logic to occur on state edges (entry into state, exit from state)
+            * much of this can go in the aforementioned "set state" function
+        * state machines can also be of use to create more complex/interesting enemy behavior!
+    * Review 3rd enemy type
+        * bread loaf enemy has been created
+        * DONE
+    * Building additional enemy type while waiting for UI/placement work to be unblocked
+        * seems reasonable approach
+        * could also examine currency gain as well
 
 # Progress 2026-11-19
 
