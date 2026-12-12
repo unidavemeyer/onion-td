@@ -10,14 +10,16 @@
         * Planning for this to be a combined exhibition since both working on a single project
         * Mentor expects to attend in person (woo!)
         * Any content/decisions/discussion we need to have to prep for that? Or premature?
+            * will require mentor feedback for learning plans
         * Also worth noting: Can view nearly 100 commits (!!) on github for the project, which is _awesome_
+        * DONE
     * Note regarding 11a meeting for mentor
         * Can reschedule that if we need to be reviewing at that point, but would be good to know if that's likely the case ahead
         * Given PR is ready, suggest 11 a.m. stop point anyway -- will be a lot of review if still going at that point!
-    * Review Tower Placement
-        * PR is in place, so assume this is ready to go
-        * related: next steps?
-    * Phase 3 work items:
+        * DONE
+    * Note regarding advisor attending 12/17 8:30a meeting (next week)
+        * DONE
+    * User Tower Placement
         * user placement of towers - UI to show options, pick what to place
             * suggest UI is in screen space; could possibly be child of camera so zoom doesn't apply, etc.
             * can also refactor this later if we decide to provide player-controlled zoom, positioning
@@ -31,6 +33,26 @@
         * response to tower placement - repathing for enemies
             * poll of timestamp is reasonable first approach
             * do not worry about trying to optimize too much on this - do the simple/easy-to-understand thing first
+        * PR is in place, so assume this is ready to go
+        * additional post cr notes:
+            * future: often include a Nil state for state machines -- indicate startup so can do xn-to-idle, etc. - not needed here I think, but future note
+            * colors - may make sense to give those names - colorInvalid, colorValid - and use those as the self_modulate
+            * await for is_tower_position_valid - still because complaints if not?
+            * place_tower error - probably want to return in that case, not crash w/o gdscript for .new?
+            * PLACING error - maybe set state back to idle in that case? otherwise eternally stuck in placing...
+        * DONE
+    * Vector normalization problems
+        * get warnings a lot, sometimes while placing towers
+        * look into how to find where in gdscript C++ warnings from the godot engine are coming from
+            * spam of 800 warnings a second
+            * debug level, place pepper towers to box in enemies quickly
+            * mentor to investigate what we can do here
+    * Possible slight detour: maps
+        * May want to define a couple maps
+        * blocked cells
+        * unbuildable cells
+        * entry and exit
+        * tile image selection
     * Phase 4 work items:
         * currency
             * how do players gain this? defeating enemies? other?
@@ -63,6 +85,7 @@
         * basic UI in place
             * intro/start UI?
             * level select UI?
+            * about screen to list credits and such
         * is there anything missing from this list?
     * Phase 6 work status:
         * telemetry integrated
@@ -87,6 +110,8 @@
             * example: breakpoints all over your new code to verify it is behaving
         * profiling with the Godot profiler
             * need to research how this looks/works
+        * discussion of some topics from the programming guide book by Chris Zimmerman
+            * should pick a few of these to talk over, possibly one per session, as design/coding meta instruction
     * Future segment of roadmap planning
         * save system?
         * different modes?
