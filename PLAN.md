@@ -14,6 +14,38 @@
         * for this case, may need something more c++ debugger (!!) in order to track things down
             * some googling suggests this may be the case
             * not convinced yet that godot native debugger can't help, though, haven't tried it yet
+        * running the project
+            * noted that there are a number of warnings about shadowing - should probably clean those up
+            * noted that if we run the project w/o starting from editor, we don't get the current wave thing - we get empty grid?
+            * noted that I don't see any of the slow spin guys (at least, not that I saw) - bug?
+            * am able to repro this maybe 50% of the time.
+                * only happens I believe while enemies are on screen.
+                * happens even if not moving placeable towers around.
+                * based on timing spacing, looks like it may be happening every frame once it happens - 0.016 sec deltas, ish, would be 60fps
+            * tried hopping to github code for source (!!)
+                * can do this via right-click, go to github source
+                * poked around a bit and found core/math/math_funcs.h which defines is_finite to be !is_nan and !is_inf
+                * presumably this means that at least one of the components of some vector has become nan or inf
+                * still not overly helpful without a gdscript trace to help find stuff
+                    * however...I suspect this may mean that the error doesn't occur directly downstream of gdscript
+                    * seems plausible that we're hitting this in response to rendering or physics processing or something
+                    * may therefore not have a parent gdscript function to reference since there may not be any executing
+            * gdb attempt...
+                * there are no symbols for this godot build (ugh) - so I can't break by name...sigh...
+                * ...additionally, there doesn't seem to be a clear way to get a godot with symbols - they want you to build to do that (!!) unless on android
+                * very unsatisfying answer here, honestly -- clearly the PRINT_WARN has some amount of data in it since it shows where things happened
+                * at this point, my best answer (ugh) is to maybe try debug printing various vectors each frame (!!) to see if we can find a problem
+                    * but this is really kind of terrible -- would require instrumenting tons of places in the code.
+                    * maybe alt: add asserts/warnings/errors to vectors at various points in the event that they're not finite -- still lots of manual work
+                * possible alt idea: when we see these crop up, could break in godot debugger and examine live objects
+                    * this is also horrible, because live objects may be lots, and who knows where (if anywhere!) to find the vector(s) in question
+        * noted: soup towers do not seem to have this problem
+            * sure enough, ran ~10 times with soup towers making a horizontal row, no issues
+            * ran several times with pepper towers making a horizontal row, saw errors in many runs
+            * suggestion: something in pepper tower math may be at fault - particularly, could have a div by 0 someplace if we're not covering all bases
+            * code inspection: arc_coefficient could possibly end up with div by 0
+            * added printerr for nan or otherwise non-finite arc_coefficient...
+                * ...and that error prints a few times with pepper towers running. muahahahaha.
     * Possible slight detour: maps
         * May want to define a couple maps
         * blocked cells
