@@ -42,16 +42,14 @@
         * noted: soup towers do not seem to have this problem
             * sure enough, ran ~10 times with soup towers making a horizontal row, no issues
             * ran several times with pepper towers making a horizontal row, saw errors in many runs
-            * suggestion: something in pepper tower math may be at fault - particularly, could have a div by 0 someplace if we're not covering all bases
-            * code inspection: arc_coefficient could possibly end up with div by 0
-            * added printerr for nan or otherwise non-finite arc_coefficient...
-                * ...and that error prints a few times with pepper towers running. muahahahaha.
+            * discovered the issue!
     * Discussion - revision control superpowers
         * don't be afraid to have multiple branches with commits on them, that's part of what branching is about.
         * especially with git, branches are so cheap/free/easy that they should be your go-to for experimenting with stuff, etc.
         * understood switching between working branches constantly can also be draining, but:
             * our project (at least) is small enough that you could literally clone it a second time into a "scratch" version and make one-off tiny branches there
             * alt: git stash can be helpful, although in some senses it may make more sense to get to a reasonble commit point and commit instead
+    * Note on schedule for today - mentor more generally available, but needs to bow out at 2:45
     * Possible slight detour: maps
         * May want to define a couple maps
         * blocked cells
