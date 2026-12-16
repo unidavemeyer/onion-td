@@ -46,6 +46,12 @@
             * code inspection: arc_coefficient could possibly end up with div by 0
             * added printerr for nan or otherwise non-finite arc_coefficient...
                 * ...and that error prints a few times with pepper towers running. muahahahaha.
+    * Discussion - revision control superpowers
+        * don't be afraid to have multiple branches with commits on them, that's part of what branching is about.
+        * especially with git, branches are so cheap/free/easy that they should be your go-to for experimenting with stuff, etc.
+        * understood switching between working branches constantly can also be draining, but:
+            * our project (at least) is small enough that you could literally clone it a second time into a "scratch" version and make one-off tiny branches there
+            * alt: git stash can be helpful, although in some senses it may make more sense to get to a reasonble commit point and commit instead
     * Possible slight detour: maps
         * May want to define a couple maps
         * blocked cells
@@ -53,12 +59,6 @@
         * entry and exit
         * tile image selection
         * in progress on this front
-    * Discussion - revision control superpowers
-        * don't be afraid to have multiple branches with commits on them, that's part of what branching is about.
-        * especially with git, branches are so cheap/free/easy that they should be your go-to for experimenting with stuff, etc.
-        * understood switching between working branches constantly can also be draining, but:
-            * our project (at least) is small enough that you could literally clone it a second time into a "scratch" version and make one-off tiny branches there
-            * alt: git stash can be helpful, although in some senses it may make more sense to get to a reasonble commit point and commit instead
     * Phase 4 work items:
         * currency
             * how do players gain this? defeating enemies? other?
