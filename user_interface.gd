@@ -8,6 +8,10 @@ var button_group: ButtonGroup = ButtonGroup.new()
 @onready var tower_parent: Node2D = $/root/Main/Towers
 @onready var maps_parent: Maps = $/root/Main/Maps
 
+var money: int = 20
+var money_display: Label = Label.new()
+var price_tag_offset: Vector2 = Vector2(15,25)
+
 enum PlacementState {
 	IDLE,
 	PLACING,
@@ -17,8 +21,12 @@ var placement_state: PlacementState = PlacementState.IDLE
 
 var tower_dict: Dictionary = {
 	# NOTE: The parentheses are to prevent the keys from being turned into StringNames
-	(SoupTower): load("res://assets/soup_pot_button.tres"),
-	(PepperTower): load("res://assets/pepper_shaker_button.tres")
+	(SoupTower): {
+		"asset": load("res://assets/soup_pot_button.tres"), 
+		"cost": Constants.soup_tower_cost},
+	(PepperTower): {
+		"asset": load("res://assets/pepper_shaker_button.tres"), 
+		"cost": Constants.pepper_tower_cost},
 }
 
 var preview_sprite: AnimatedSprite2D = AnimatedSprite2D.new()
@@ -34,12 +42,13 @@ const invalid_cell_color: Color = Color(1, 0, 0, 0.5)
 
 func _ready() -> void:
 	# Make sure the buttons don't overlap
-	var button_pos = Vector2i.ZERO
+	var button_pos = Vector2i(0, 25)
 	
 	# NOTE: Unlike Python, I can't just say "for key, value in dictionary"
 	for tower in tower_dict:
-		var button = create_button(tower_dict[tower], tower)
-		button.position = button_pos
+		var button = TowerButton.new(tower_dict[tower], button_pos, price_tag_offset)
+		button.button_group = button_group
+		button.pressed.connect(set_state.bind(PlacementState.PLACING, tower))
 		add_child(button)
 		buttons.append(button)
 		button_pos.x += button_size.x
@@ -50,22 +59,9 @@ func _ready() -> void:
 	preview_sprite.hide()
 	# Make it transparent
 	preview_sprite.self_modulate.a = 0.5
-
-func create_button(texture: Texture, tower_type: GDScript) -> Button:
-	var button: Button = Button.new()
 	
-	# Set up positioning etc. for a 48x32 texture (standard for our towers)
-	button.icon = texture
-	button.expand_icon = true
-	button.size = button_size
-	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	button.toggle_mode = true
-	button.button_group = button_group
-	# .bind() returns a copy of the callable with arguments pre-attached.
-	button.pressed.connect(set_state.bind(PlacementState.PLACING, tower_type))
-	
-	return button
-
+	update_money()
+	add_child(money_display)
 
 
 # --- Periodic functions for each state ---
@@ -137,6 +133,11 @@ func set_state(state: PlacementState, ...extra_args):
 func handle_tower_preview() -> void:
 	var mouse_tile = maps_parent.get_hovered_tile()
 	var tile_valid = await Constants.navigation_grid.is_tower_cell_valid(mouse_tile)
+	
+	#If the tile is valid, checking for affordability
+	if tile_valid && selected_tower is GDScript:
+		tile_valid = money >= tower_dict[selected_tower]["cost"]
+		
 	# Give users an indicator on whether the tile is valid
 	if tile_valid:
 		preview_sprite.self_modulate = valid_cell_color
@@ -152,5 +153,19 @@ func place_tower() -> void:
 	var mouse_tile: Vector2i = maps_parent.get_hovered_tile()
 	
 	if await Constants.navigation_grid.is_tower_cell_valid(mouse_tile):
-		var tower: Tower = selected_tower.new(mouse_tile)
-		tower_parent.add_child(tower)
+		var cost = tower_dict[selected_tower]["cost"]
+		if cost <= money:
+			var tower: Tower = selected_tower.new(mouse_tile)
+			tower_parent.add_child(tower)
+			spend_money(cost)
+
+func update_money():
+	money_display.set_text("Money: " + str(money))
+
+func spend_money(cost: int):
+	money -= cost
+	update_money()
+	
+func earn_money(cost: int):
+	money += cost
+	update_money()

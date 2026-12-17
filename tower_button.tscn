@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cb4ddxoq062d6"]
+
+[ext_resource type="Script" uid="uid://oj16p6x06oye" path="res://tower_button.gd" id="1_w5fh5"]
+
+[node name="Node2D" type="Node2D" unique_id=781204417]
+script = ExtResource("1_w5fh5")
