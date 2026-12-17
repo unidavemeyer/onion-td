@@ -12,6 +12,9 @@ var money: int = 20
 var money_display: Label = Label.new()
 var price_tag_offset: Vector2 = Vector2(15,25)
 
+var hp: int = 20
+var hp_display: Label = Label.new()
+
 enum PlacementState {
 	IDLE,
 	PLACING,
@@ -42,7 +45,7 @@ const invalid_cell_color: Color = Color(1, 0, 0, 0.5)
 
 func _ready() -> void:
 	# Make sure the buttons don't overlap
-	var button_pos = Vector2i(0, 25)
+	var button_pos = Vector2i(0, 50)
 	
 	# NOTE: Unlike Python, I can't just say "for key, value in dictionary"
 	for tower in tower_dict:
@@ -62,6 +65,10 @@ func _ready() -> void:
 	
 	update_money()
 	add_child(money_display)
+	
+	hp_display.position += Vector2(0, 25)
+	update_hp()
+	add_child(hp_display)
 
 
 # --- Periodic functions for each state ---
@@ -159,6 +166,7 @@ func place_tower() -> void:
 			tower_parent.add_child(tower)
 			spend_money(cost)
 
+#Money functions
 func update_money():
 	money_display.set_text("Money: " + str(money))
 
@@ -169,3 +177,23 @@ func spend_money(cost: int):
 func earn_money(cost: int):
 	money += cost
 	update_money()
+
+#HP functions
+func update_hp():
+	hp_display.set_text("HP: " + str(hp))
+
+func lose_hp(damage: int):
+	hp -= damage
+	if hp <=0:
+		hp = 0
+		update_money()
+		die()
+	
+#Not sure if this will be used, but it could be interesting
+func gain_hp(health: int):
+	hp += health
+	update_money()
+	
+#Insert death effect here
+func die():
+	print("Whoops, you're dead!")
