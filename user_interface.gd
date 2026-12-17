@@ -42,7 +42,7 @@ const invalid_cell_color: Color = Color(1, 0, 0, 0.5)
 
 func _ready() -> void:
 	# Make sure the buttons don't overlap
-	var button_pos = Vector2i.ZERO
+	var button_pos = Vector2i(0, 25)
 	
 	# NOTE: Unlike Python, I can't just say "for key, value in dictionary"
 	for tower in tower_dict:
@@ -132,7 +132,7 @@ func set_state(state: PlacementState, ...extra_args):
 
 func handle_tower_preview() -> void:
 	var mouse_tile = maps_parent.get_hovered_tile()
-	var tile_valid = await Constants.navigation_grid.is_tower_position_valid(mouse_tile)
+	var tile_valid = await Constants.navigation_grid.is_tower_cell_valid(mouse_tile)
 	
 	#If the tile is valid, checking for affordability
 	if tile_valid && selected_tower is GDScript:
@@ -152,7 +152,7 @@ func place_tower() -> void:
 	
 	var mouse_tile: Vector2i = maps_parent.get_hovered_tile()
 	
-	if await Constants.navigation_grid.is_tower_position_valid(mouse_tile):
+	if await Constants.navigation_grid.is_tower_cell_valid(mouse_tile):
 		var cost = tower_dict[selected_tower]["cost"]
 		if cost <= money:
 			var tower: Tower = selected_tower.new(mouse_tile)
