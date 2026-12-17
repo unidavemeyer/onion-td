@@ -183,7 +183,6 @@ func update_hp():
 	hp_display.set_text("HP: " + str(hp))
 	
 func lose_hp(damage: int):
-	print("Lost HP! Oh no!")
 	hp -= damage
 	if hp <=0:
 		hp = 0

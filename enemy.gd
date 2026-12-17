@@ -207,10 +207,10 @@ func give_money(money: int):
 		label.queue_free()
 
 func arrive():
-	$"/root/Main/UserInterface".lose_hp(5)
+	$"/root/Main/UserInterface".lose_hp(hp)
 	var label = Label.new()
 	#BB: same problem as give_money
-	label.set_text("-" + str(5))
+	label.set_text("-" + str(hp))
 	label.add_theme_color_override("font_color", Color.RED)
 	label.add_theme_font_size_override("font_size", 10)
 	queue_free()
