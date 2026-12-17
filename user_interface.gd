@@ -38,14 +38,11 @@ func _ready() -> void:
 	
 	# NOTE: Unlike Python, I can't just say "for key, value in dictionary"
 	for tower in tower_dict:
-		var button = create_button(tower_dict[tower], tower)
-		button.position += button_offset
+		var button = TowerButton.new(tower_dict[tower], tower, button_offset, price_tag_offset)
+		button.button_group = button_group
+		button.pressed.connect(set_state.bind(PlacementState.PLACING, tower))
 		add_child(button)
 		buttons.append(button)
-		var price_tag = Label.new()
-		price_tag.position = button_offset + button.size - price_tag_offset
-		price_tag.set_text(str(tower.new(Vector2i.ZERO).cost))
-		add_child(price_tag)
 		button_offset += Vector2(96, 0)
 	
 	# Needs to be a child of the tower parent, because the camera zoom doesn't apply to the CanvasLayer and thus we encounter sizing and space problems
@@ -57,22 +54,6 @@ func _ready() -> void:
 	
 	update_money()
 	add_child(money_display)
-
-func create_button(texture: Texture, tower_type: GDScript) -> Button:
-	var button: Button = Button.new()
-	
-	# Set up positioning etc. for a 48x32 texture (standard for our towers)
-	button.icon = texture
-	button.expand_icon = true
-	button.size = Vector2i(96, 96)
-	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	button.toggle_mode = true
-	button.button_group = button_group
-	# .bind() returns a copy of the callable with arguments pre-attached.
-	button.pressed.connect(set_state.bind(PlacementState.PLACING, tower_type))
-	
-	return button
-
 
 
 # --- Periodic functions for each state ---
@@ -145,7 +126,7 @@ func handle_tower_preview() -> void:
 	
 	#If the tile is valid, checking for affordability
 	if tile_valid && selected_tower is GDScript:
-		tile_valid = money > selected_tower.new(Vector2i.ZERO).cost
+		tile_valid = money >= selected_tower.new(Vector2i.ZERO).cost
 		
 	# Give users an indicator on whether the tile is valid
 	if tile_valid:
