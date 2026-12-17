@@ -26,8 +26,6 @@ var sprite_offset: Vector2 = Vector2(0, 0)
 
 var button_size: Vector2 = Vector2(96, 96)
 
-
-
 # --- Setup functions for the UI ---
 
 func _ready() -> void:

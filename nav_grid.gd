@@ -47,6 +47,13 @@ func setup(grid_size: Vector2i = Vector2i(10, 10)):
 	update_path()
 	is_ready = true
 
+"""Clear all disabled tiles."""
+func clear_grid():
+	# These clear it for us, so just run these.
+	# BB: Does this have any unintended side effects? It shouldn't, but it's possible.
+	pathing_grid.update()
+	test_grid.update()
+
 func set_grid_size(grid_size: Vector2i):
 	is_ready = false
 	self.grid_size = grid_size
@@ -130,18 +137,18 @@ func get_unique_path(starting_cell: Vector2i):
 	#BB: should we have a less expensive option?
 	return pathing_grid.get_point_path(starting_cell, path_end_cell)
 
-func disable_tile(tile_position: Vector2i):
+func disable_cell(cell_position: Vector2i):
 	# NOTE: Solid = true means non-navigable
 	# NOTE: We don't want to run update() since that resets tile data
-	pathing_grid.set_point_solid(tile_position, true)
-	test_grid.set_point_solid(tile_position, true)
+	pathing_grid.set_point_solid(cell_position, true)
+	test_grid.set_point_solid(cell_position, true)
 	update_path()
 
-func enable_tile(tile_position: Vector2i):
+func enable_cell(cell_position: Vector2i):
 	# NOTE: Solid = true means non-navigable
 	# NOTE: We don't want to run update() since that resets tile data
-	pathing_grid.set_point_solid(tile_position, false)
-	test_grid.set_point_solid(tile_position, false)
+	pathing_grid.set_point_solid(cell_position, false)
+	test_grid.set_point_solid(cell_position, false)
 	update_path()
 
 """Ensures we have the two nodes we need for logic"""

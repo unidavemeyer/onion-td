@@ -42,11 +42,11 @@ func move_to_cell(cell: Vector2i):
 	if is_node_ready():
 		maps = get_node("/root/Main/Maps")
 		cell_position = maps.get_nearest_cell(global_position)
-		Constants.navigation_grid.enable_tile(cell_position)
+		Constants.navigation_grid.enable_cell(cell_position)
 	else:
 		await ready
 		maps = get_node("/root/Main/Maps")
 	
 	cell_position = cell
-	Constants.navigation_grid.disable_tile(cell_position)
+	Constants.navigation_grid.disable_cell(cell_position)
 	global_position = maps.get_pixel_position(cell_position)
