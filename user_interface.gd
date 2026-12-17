@@ -131,7 +131,7 @@ func set_state(state: PlacementState, ...extra_args):
 # --- Tower placement ---
 
 func handle_tower_preview() -> void:
-	var mouse_tile = maps_parent.get_hovered_tile()
+	var mouse_tile = maps_parent.get_hovered_cell()
 	var tile_valid = await Constants.navigation_grid.is_tower_cell_valid(mouse_tile)
 	
 	#If the tile is valid, checking for affordability
@@ -150,7 +150,7 @@ func place_tower() -> void:
 		push_error("Attempted to place tower without a valid tower selected!")
 		return
 	
-	var mouse_tile: Vector2i = maps_parent.get_hovered_tile()
+	var mouse_tile: Vector2i = maps_parent.get_hovered_cell()
 	
 	if await Constants.navigation_grid.is_tower_cell_valid(mouse_tile):
 		var cost = tower_dict[selected_tower]["cost"]

@@ -13,7 +13,5 @@ func _ready() -> void:
 	var dbg_tower2: PepperTower = PepperTower.new(Vector2(4, 3))
 	$Towers.add_child(dbg_tower2)
 	
-	# Creates a basic enemy
-	var dbg_enemy: Enemy = LayerCake.new()
-	$Mobs.add_child(dbg_enemy)
-	dbg_enemy.global_position = $Maps.get_pixel_position(Vector2i(0, 0))
+	# Spawns a starting wave
+	Constants.wave_generator.generate_wave(5)
