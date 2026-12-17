@@ -2,6 +2,7 @@ class_name LayerCake
 extends Enemy
 
 var tall: bool = true
+var l1_shorten_bounty: int = Constants.layer_cake_shorten_bounty
 
 func var_setup():
 	self.speed = 20
@@ -10,6 +11,7 @@ func var_setup():
 	self.radius = 10
 	self.frames = preload("res://assets/chocolate_cake.tres")
 	self.point_cost = 1
+	self.bounty = Constants.layer_cake_bounty
 
 func take_damage(damage: DamageParams):
 	super(damage)
@@ -17,3 +19,4 @@ func take_damage(damage: DamageParams):
 		speed = 30
 		tall = false
 		sprite.set_animation("idle_short")
+		give_money(l1_shorten_bounty)

@@ -31,6 +31,9 @@ var shape: CircleShape2D
 var sprite: AnimatedSprite2D
 var frames: SpriteFrames
 
+#Money earned for killing
+var bounty: int
+
 @onready var maps_parent: Maps = $/root/Main/Maps
 
 func _init():
@@ -104,6 +107,7 @@ func die():
 	#BB: do towers target dead enemies?
 	if alive:
 		alive = false
+		give_money(bounty)
 		collision_shape.queue_free()
 		sprite.set_animation("death")
 		#BB: can we just stop physics updates?
@@ -182,3 +186,20 @@ func get_predicted_position(seconds: float):
 	
 	push_warning("get_predicted_position returned early due to the failsafe! Something is wrong!!")
 	return global_position
+
+func give_money(money: int):
+	$"/root/Main/UserInterface".earn_money(money)
+	var label = Label.new()
+	#BB: currently transparent. Antialiasing needs to be turned off for it to be opaque.
+	#	 We should swtich to a pixelated font.
+	label.set_text("+" + str(money))
+	label.add_theme_color_override("font_color", Color.GOLD)
+	label.add_theme_font_size_override("font_size", 10)
+	
+	#moving to the center of the enemy
+	label.position = label.size - Vector2(radius, radius)
+	add_child(label)
+	if alive:
+		#BB: we might want a label_time instead of using death_time for everything
+		await get_tree().create_timer(death_time).timeout
+		label.queue_free()
