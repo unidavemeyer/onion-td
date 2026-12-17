@@ -31,6 +31,7 @@ var shape: CircleShape2D
 var sprite: AnimatedSprite2D
 var frames: SpriteFrames
 
+#Money earned for killing
 var bounty: int
 
 @onready var maps_parent: Maps = $/root/Main/Maps
@@ -186,8 +187,10 @@ func give_money(money: int):
 	label.add_theme_color_override("font_color", Color.GOLD)
 	label.add_theme_font_size_override("font_size", 10)
 	
+	#moving to the center of the enemy
 	label.position = label.size - Vector2(radius, radius)
 	add_child(label)
 	if alive:
+		#BB: we might want a label_time instead of using death_time for everything
 		await get_tree().create_timer(death_time).timeout
 		label.queue_free()

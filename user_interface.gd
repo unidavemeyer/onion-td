@@ -21,8 +21,12 @@ var placement_state: PlacementState = PlacementState.IDLE
 
 var tower_dict: Dictionary = {
 	# NOTE: The parentheses are to prevent the keys from being turned into StringNames
-	(SoupTower): load("res://assets/soup_pot_button.tres"),
-	(PepperTower): load("res://assets/pepper_shaker_button.tres")
+	(SoupTower): {
+		"asset": load("res://assets/soup_pot_button.tres"), 
+		"cost": Constants.soup_tower_cost},
+	(PepperTower): {
+		"asset": load("res://assets/pepper_shaker_button.tres"), 
+		"cost": Constants.pepper_tower_cost},
 }
 
 var preview_sprite: AnimatedSprite2D = AnimatedSprite2D.new()
@@ -38,7 +42,7 @@ func _ready() -> void:
 	
 	# NOTE: Unlike Python, I can't just say "for key, value in dictionary"
 	for tower in tower_dict:
-		var button = TowerButton.new(tower_dict[tower], tower, button_offset, price_tag_offset)
+		var button = TowerButton.new(tower_dict[tower], button_offset, price_tag_offset)
 		button.button_group = button_group
 		button.pressed.connect(set_state.bind(PlacementState.PLACING, tower))
 		add_child(button)
@@ -126,7 +130,7 @@ func handle_tower_preview() -> void:
 	
 	#If the tile is valid, checking for affordability
 	if tile_valid && selected_tower is GDScript:
-		tile_valid = money >= selected_tower.new(Vector2i.ZERO).cost
+		tile_valid = money >= tower_dict[selected_tower]["cost"]
 		
 	# Give users an indicator on whether the tile is valid
 	if tile_valid:
@@ -142,10 +146,11 @@ func place_tower() -> void:
 	var mouse_tile: Vector2i = maps_parent.get_hovered_tile()
 	
 	if await Constants.navigation_grid.is_tower_position_valid(mouse_tile):
-		var tower: Tower = selected_tower.new(mouse_tile)
-		if tower.cost <= money:
+		var cost = tower_dict[selected_tower]["cost"]
+		if cost <= money:
+			var tower: Tower = selected_tower.new(mouse_tile)
 			tower_parent.add_child(tower)
-			spend_money(tower.cost)
+			spend_money(cost)
 
 func update_money():
 	money_display.set_text("Money: " + str(money))
