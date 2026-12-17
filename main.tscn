@@ -9,17 +9,6 @@
 [node name="Main" type="Node2D" unique_id=448929533]
 script = ExtResource("1_h2yge")
 
-[node name="Maps" type="Node2D" parent="." unique_id=2020360349]
-script = ExtResource("2_lquwl")
-
-[node name="Towers" type="Node2D" parent="." unique_id=1811605756]
-
-[node name="Mobs" type="Node2D" parent="." unique_id=504796988]
-script = ExtResource("1_0xm2m")
-
-[node name="Wave_Generator" type="Node2D" parent="Mobs" unique_id=1698398423]
-script = ExtResource("4_1bvp3")
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1009667383]
 zoom = Vector2(2, 2)
 
@@ -43,5 +32,16 @@ theme_override_font_sizes/font_size = 16
 action_mode = 0
 text = "Attempt Murder?"
 metadata/_edit_use_anchors_ = true
+
+[node name="Maps" type="Node2D" parent="." unique_id=2020360349]
+script = ExtResource("2_lquwl")
+
+[node name="Towers" type="Node2D" parent="." unique_id=1811605756]
+
+[node name="Mobs" type="Node2D" parent="." unique_id=504796988]
+script = ExtResource("1_0xm2m")
+
+[node name="Wave_Generator" type="Node2D" parent="Mobs" unique_id=1698398423]
+script = ExtResource("4_1bvp3")
 
 [connection signal="pressed" from="UserInterface/Dbg_Murderer" to="Mobs" method="_on_murder_pressed"]

@@ -14,7 +14,7 @@ var price_tag_offset: Vector2 = Vector2(15,25)
 
 enum PlacementState {
 	IDLE,
-	PLACING
+	PLACING,
 }
 
 var placement_state: PlacementState = PlacementState.IDLE
@@ -32,22 +32,26 @@ var tower_dict: Dictionary = {
 var preview_sprite: AnimatedSprite2D = AnimatedSprite2D.new()
 var sprite_offset: Vector2 = Vector2(0, 0)
 
+var button_size: Vector2 = Vector2(96, 96)
+
+const valid_cell_color: Color = Color(0, 1, 0, 0.5)
+const invalid_cell_color: Color = Color(1, 0, 0, 0.5)
 
 
 # --- Setup functions for the UI ---
 
 func _ready() -> void:
 	# Make sure the buttons don't overlap
-	var button_offset = Vector2(0, 25)
+	var button_pos = Vector2i.ZERO
 	
 	# NOTE: Unlike Python, I can't just say "for key, value in dictionary"
 	for tower in tower_dict:
-		var button = TowerButton.new(tower_dict[tower], button_offset, price_tag_offset)
+		var button = TowerButton.new(tower_dict[tower], button_pos, price_tag_offset)
 		button.button_group = button_group
 		button.pressed.connect(set_state.bind(PlacementState.PLACING, tower))
 		add_child(button)
 		buttons.append(button)
-		button_offset += Vector2(96, 0)
+		button_pos.x += button_size.x
 	
 	# Needs to be a child of the tower parent, because the camera zoom doesn't apply to the CanvasLayer and thus we encounter sizing and space problems
 	tower_parent.add_child(preview_sprite)
@@ -108,6 +112,8 @@ func set_state(state: PlacementState, ...extra_args):
 			# We want the tower to be a class so we can call .new() on it in other functions
 			if not tower is GDScript:
 				push_error("Tried to start placing with an undefined tower!")
+				# NOTE: We don't actually change states here; we intentionally skip the state change at the end.
+				return
 			else:
 				selected_tower = tower
 				sprite_offset = tower.sprite_offset
@@ -134,14 +140,15 @@ func handle_tower_preview() -> void:
 		
 	# Give users an indicator on whether the tile is valid
 	if tile_valid:
-		preview_sprite.self_modulate = Color(0, 1, 0, 0.5)
+		preview_sprite.self_modulate = valid_cell_color
 	else:
-		preview_sprite.self_modulate = Color(1, 0, 0, 0.5)
+		preview_sprite.self_modulate = invalid_cell_color
 	preview_sprite.global_position = maps_parent.get_pixel_position(mouse_tile) + sprite_offset
 
 func place_tower() -> void:
 	if not selected_tower is GDScript:
 		push_error("Attempted to place tower without a valid tower selected!")
+		return
 	
 	var mouse_tile: Vector2i = maps_parent.get_hovered_tile()
 	

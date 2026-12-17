@@ -1,4 +1,5 @@
 class_name WaveGenerator
+# BB: Should this even be a node? Or should it be a disconnected script to match NavGrid?
 extends Node2D
 
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
