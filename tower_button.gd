@@ -22,8 +22,8 @@ func _init(texture: Texture, tower_type: GDScript, pos: Vector2, price_tag_offse
 
 func _process(_delta):
 	if $"/root/Main/UserInterface".money < cost:
-		self_modulate = Color(1, 0, 0, 0.5)
+		modulate = Color(1, 0, 0, 1)
 		disabled = true
 	else:
-		self_modulate = Color(1, 1, 1, 1)
+		modulate = Color(1, 1, 1, 1)
 		disabled = false
