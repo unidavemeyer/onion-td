@@ -181,13 +181,15 @@ func earn_money(cost: int):
 #HP functions
 func update_hp():
 	hp_display.set_text("HP: " + str(hp))
-
+	
 func lose_hp(damage: int):
+	print("Lost HP! Oh no!")
 	hp -= damage
 	if hp <=0:
 		hp = 0
-		update_money()
+		update_hp()
 		die()
+	update_hp()
 	
 #Not sure if this will be used, but it could be interesting
 func gain_hp(health: int):

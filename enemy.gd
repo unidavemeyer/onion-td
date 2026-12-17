@@ -71,6 +71,8 @@ func advance_path():
 		target = path[0]
 		#print(target)
 		moving = true
+	elif maps_parent.get_nearest_tile(global_position) == Constants.navigation_grid.path_end_cell:
+		arrive()
 
 func collision_shape_setup():
 	shape = CircleShape2D.new()
@@ -203,3 +205,12 @@ func give_money(money: int):
 		#BB: we might want a label_time instead of using death_time for everything
 		await get_tree().create_timer(death_time).timeout
 		label.queue_free()
+
+func arrive():
+	$"/root/Main/UserInterface".lose_hp(5)
+	var label = Label.new()
+	#BB: same problem as give_money
+	label.set_text("-" + str(5))
+	label.add_theme_color_override("font_color", Color.RED)
+	label.add_theme_font_size_override("font_size", 10)
+	queue_free()
