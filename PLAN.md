@@ -5,32 +5,58 @@
     * Feature branch development style with PR's back to main
 
 * Action steps
-    * Exhibition discussion
-        * Scheduled with both advisors for 1/14 from 1:40-2:20
-        * Planning for this to be a combined exhibition since both working on a single project
-        * Mentor expects to attend in person (woo!)
-        * Any content/decisions/discussion we need to have to prep for that? Or premature?
-        * Also worth noting: Can view nearly 100 commits (!!) on github for the project, which is _awesome_
-    * Note regarding 11a meeting for mentor
-        * Can reschedule that if we need to be reviewing at that point, but would be good to know if that's likely the case ahead
-        * Given PR is ready, suggest 11 a.m. stop point anyway -- will be a lot of review if still going at that point!
-    * Review Tower Placement
-        * PR is in place, so assume this is ready to go
-        * related: next steps?
-    * Phase 3 work items:
-        * user placement of towers - UI to show options, pick what to place
-            * suggest UI is in screen space; could possibly be child of camera so zoom doesn't apply, etc.
-            * can also refactor this later if we decide to provide player-controlled zoom, positioning
-        * user placement of towers - mouse input following
-            * suggest basic movement to start, not worrying about snapping or path cells
-        * user placement of towers - cell grid snapping
-            * need this to work appropriately with player input -- getting the "feel" of this right may be tricky
-            * suggest tracking cursor pos (raw) and tower pos (snapped) separately, and decide what snap is required for cursor pos
-        * user placement of towers - allowed/disallowed cells
-            * once snap operational, can allow/disallow cells (may happen auto from tower logic if we use move_to)
-        * response to tower placement - repathing for enemies
-            * poll of timestamp is reasonable first approach
-            * do not worry about trying to optimize too much on this - do the simple/easy-to-understand thing first
+    * Vector normalization problems
+        * get warnings a lot, sometimes while placing towers
+        * look into how to find where in gdscript C++ warnings from the godot engine are coming from
+            * spam of 800 warnings a second
+            * debug level, place pepper towers to box in enemies quickly
+            * mentor to investigate what we can do here
+        * for this case, may need something more c++ debugger (!!) in order to track things down
+            * some googling suggests this may be the case
+            * not convinced yet that godot native debugger can't help, though, haven't tried it yet
+        * running the project
+            * noted that there are a number of warnings about shadowing - should probably clean those up
+            * noted that if we run the project w/o starting from editor, we don't get the current wave thing - we get empty grid?
+            * noted that I don't see any of the slow spin guys (at least, not that I saw) - bug?
+            * am able to repro this maybe 50% of the time.
+                * only happens I believe while enemies are on screen.
+                * happens even if not moving placeable towers around.
+                * based on timing spacing, looks like it may be happening every frame once it happens - 0.016 sec deltas, ish, would be 60fps
+            * tried hopping to github code for source (!!)
+                * can do this via right-click, go to github source
+                * poked around a bit and found core/math/math_funcs.h which defines is_finite to be !is_nan and !is_inf
+                * presumably this means that at least one of the components of some vector has become nan or inf
+                * still not overly helpful without a gdscript trace to help find stuff
+                    * however...I suspect this may mean that the error doesn't occur directly downstream of gdscript
+                    * seems plausible that we're hitting this in response to rendering or physics processing or something
+                    * may therefore not have a parent gdscript function to reference since there may not be any executing
+            * gdb attempt...
+                * there are no symbols for this godot build (ugh) - so I can't break by name...sigh...
+                * ...additionally, there doesn't seem to be a clear way to get a godot with symbols - they want you to build to do that (!!) unless on android
+                * very unsatisfying answer here, honestly -- clearly the PRINT_WARN has some amount of data in it since it shows where things happened
+                * at this point, my best answer (ugh) is to maybe try debug printing various vectors each frame (!!) to see if we can find a problem
+                    * but this is really kind of terrible -- would require instrumenting tons of places in the code.
+                    * maybe alt: add asserts/warnings/errors to vectors at various points in the event that they're not finite -- still lots of manual work
+                * possible alt idea: when we see these crop up, could break in godot debugger and examine live objects
+                    * this is also horrible, because live objects may be lots, and who knows where (if anywhere!) to find the vector(s) in question
+        * noted: soup towers do not seem to have this problem
+            * sure enough, ran ~10 times with soup towers making a horizontal row, no issues
+            * ran several times with pepper towers making a horizontal row, saw errors in many runs
+            * discovered the issue!
+    * Discussion - revision control superpowers
+        * don't be afraid to have multiple branches with commits on them, that's part of what branching is about.
+        * especially with git, branches are so cheap/free/easy that they should be your go-to for experimenting with stuff, etc.
+        * understood switching between working branches constantly can also be draining, but:
+            * our project (at least) is small enough that you could literally clone it a second time into a "scratch" version and make one-off tiny branches there
+            * alt: git stash can be helpful, although in some senses it may make more sense to get to a reasonble commit point and commit instead
+    * Note on schedule for today - mentor more generally available, but needs to bow out at 2:45
+    * Possible slight detour: maps
+        * May want to define a couple maps
+        * blocked cells
+        * unbuildable cells
+        * entry and exit
+        * tile image selection
+        * in progress on this front
     * Phase 4 work items:
         * currency
             * how do players gain this? defeating enemies? other?
@@ -63,6 +89,7 @@
         * basic UI in place
             * intro/start UI?
             * level select UI?
+            * about screen to list credits and such
         * is there anything missing from this list?
     * Phase 6 work status:
         * telemetry integrated
@@ -87,6 +114,8 @@
             * example: breakpoints all over your new code to verify it is behaving
         * profiling with the Godot profiler
             * need to research how this looks/works
+        * discussion of some topics from the programming guide book by Chris Zimmerman
+            * should pick a few of these to talk over, possibly one per session, as design/coding meta instruction
     * Future segment of roadmap planning
         * save system?
         * different modes?
@@ -130,6 +159,46 @@
     * Phase 4 - currency and life
     * Phase 5 - any remaining items for minimum viable product
     * Phase 6 - plan for playtesting (tbd what items ultimately go here)
+
+# Progress 2026-12-10
+
+* Action steps
+    * Exhibition discussion
+        * Scheduled with both advisors for 1/14 from 1:40-2:20
+        * Planning for this to be a combined exhibition since both working on a single project
+        * Mentor expects to attend in person (woo!)
+        * Any content/decisions/discussion we need to have to prep for that? Or premature?
+            * will require mentor feedback for learning plans
+        * Also worth noting: Can view nearly 100 commits (!!) on github for the project, which is _awesome_
+        * DONE
+    * Note regarding 11a meeting for mentor
+        * Can reschedule that if we need to be reviewing at that point, but would be good to know if that's likely the case ahead
+        * Given PR is ready, suggest 11 a.m. stop point anyway -- will be a lot of review if still going at that point!
+        * DONE
+    * Note regarding advisor attending 12/17 8:30a meeting (next week)
+        * DONE
+    * User Tower Placement
+        * user placement of towers - UI to show options, pick what to place
+            * suggest UI is in screen space; could possibly be child of camera so zoom doesn't apply, etc.
+            * can also refactor this later if we decide to provide player-controlled zoom, positioning
+        * user placement of towers - mouse input following
+            * suggest basic movement to start, not worrying about snapping or path cells
+        * user placement of towers - cell grid snapping
+            * need this to work appropriately with player input -- getting the "feel" of this right may be tricky
+            * suggest tracking cursor pos (raw) and tower pos (snapped) separately, and decide what snap is required for cursor pos
+        * user placement of towers - allowed/disallowed cells
+            * once snap operational, can allow/disallow cells (may happen auto from tower logic if we use move_to)
+        * response to tower placement - repathing for enemies
+            * poll of timestamp is reasonable first approach
+            * do not worry about trying to optimize too much on this - do the simple/easy-to-understand thing first
+        * PR is in place, so assume this is ready to go
+        * additional post cr notes:
+            * future: often include a Nil state for state machines -- indicate startup so can do xn-to-idle, etc. - not needed here I think, but future note
+            * colors - may make sense to give those names - colorInvalid, colorValid - and use those as the self_modulate
+            * await for is_tower_position_valid - still because complaints if not?
+            * place_tower error - probably want to return in that case, not crash w/o gdscript for .new?
+            * PLACING error - maybe set state back to idle in that case? otherwise eternally stuck in placing...
+        * DONE
 
 # Progress 2026-12-03
 
