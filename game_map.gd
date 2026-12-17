@@ -29,10 +29,29 @@ extends TileMapLayer
 	set(value):
 		level_bounds_color = value
 		queue_redraw()
+@export var enemy_path_node_color: Color = Color.DARK_BLUE:
+	set(value):
+		enemy_path_node_color = value
+		queue_redraw()
+@export var enemy_path_line_color: Color = Color.DARK_CYAN:
+	set(value):
+		enemy_path_line_color = value
+		queue_redraw()
 
+@export var enemy_path_node_radius: int = 4:
+	set(value):
+		enemy_path_node_radius = value
+		queue_redraw()
+@export var enemy_path_line_width: int = 2:
+	set(value):
+		enemy_path_line_width = value
+		queue_redraw()
+
+@export_tool_button("Refresh guidelines") var redraw_action = queue_redraw
 @export_tool_button("Refresh obstacles") var refresh_action = refresh_obstacles_nav_grid
 
 var nav_grid: NavGrid = Constants.navigation_grid
+var enemy_path: PackedVector2Array
 
 var obstacle_types: Dictionary = {
 	# Fork (atlas coords (0, 0)) is a vertical 1x2.
@@ -52,6 +71,8 @@ func _ready() -> void:
 	# Place the obstacles as impassable tilesz
 	refresh_obstacles_nav_grid()
 	
+	enemy_path = nav_grid.get_generic_path()
+	
 	Constants.wave_generator.spawn_cell = entrance_cell
 
 func _draw() -> void:
@@ -64,6 +85,18 @@ func _draw() -> void:
 	if Engine.is_editor_hint():
 		var map_outline: Rect2i = Rect2i(Vector2i.ZERO, size * tile_set.tile_size)
 		draw_rect(map_outline, level_bounds_color, false)
+		
+		if enemy_path and len(enemy_path) >= 2:
+			# NOTE: In Godot, range() is inclusive, exclusive on the start and end values, respectively, and starts at zero. This matches indices.
+			for point in range(len(enemy_path)):
+				var start_pixel_pos = enemy_path[point]
+				
+				# Don't try to draw a line starting at the endpoint...
+				if point < len(enemy_path) - 1:
+					var end_pixel_pos = enemy_path[point + 1]
+					draw_line(start_pixel_pos, end_pixel_pos, enemy_path_line_color, enemy_path_line_width)
+				
+				draw_circle(start_pixel_pos, enemy_path_node_radius, enemy_path_node_color)
 
 """Gets the top-left corner of a cell (in pixels) in local space."""
 func get_cell_corner(cell_position: Vector2i):
@@ -94,3 +127,6 @@ func refresh_obstacles_nav_grid():
 			for x in range(obstacle_dimensions.x):
 				for y in range(obstacle_dimensions.y):
 					nav_grid.disable_cell(cell + Vector2i(x, y))
+	
+	enemy_path = nav_grid.get_generic_path()
+	queue_redraw()

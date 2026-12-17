@@ -24,6 +24,10 @@ func setup(grid_size: Vector2i = Vector2i(10, 10)):
 	#Creates the grid
 	@warning_ignore("integer_division")
 	
+	#NOTE: AStarGrid2D.update() claims to reset all tile data. I think it may be lying to me, and/or only does so if some property of the grid actually changed. Thus, clear it just to be safe.
+	test_grid.clear()
+	pathing_grid.clear()
+	
 	# BB: Should we use set_grid_size here instead of duplicating code? Or is there an ordering thing here?
 	self.grid_size = grid_size
 	pathing_grid.size = grid_size
@@ -39,7 +43,6 @@ func setup(grid_size: Vector2i = Vector2i(10, 10)):
 	#Allows it to move diagonally unless it is blocked by two towers
 	pathing_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	test_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
-	#NOTE: AStarGrid2D.update() resets all tile data, and thus we don't need to reset tiles
 	pathing_grid.update()
 	# BB: Do we need to update this here, during startup when everything else is running? Should we defer this until placing mode is initialized?
 	test_grid.update()
@@ -49,10 +52,13 @@ func setup(grid_size: Vector2i = Vector2i(10, 10)):
 
 """Clear all disabled tiles."""
 func clear_grid():
-	# These clear it for us, so just run these.
-	# BB: Does this have any unintended side effects? It shouldn't, but it's possible.
-	pathing_grid.update()
-	test_grid.update()
+	# NOTE: AStarGrid.update() claims to clear all tile data, so I ran that previously. It did NOT clear tile data.
+	# NOTE: AStarGrid.clear() PROVABLY resets the grid size to zero. Thus, we must reset the size after.
+	
+	pathing_grid.clear()
+	test_grid.clear()
+	
+	set_grid_size(self.grid_size)
 
 func set_grid_size(grid_size: Vector2i):
 	is_ready = false
@@ -60,27 +66,30 @@ func set_grid_size(grid_size: Vector2i):
 	pathing_grid.size = grid_size
 	test_grid.size = pathing_grid.size
 	
-	#BB: this will reset all tile data, including impassability. Make sure to do this BEFORE constructing towers
+	#BB: this MIGHT reset all tile data, including impassability. Make sure to do this BEFORE constructing towers
 	pathing_grid.update()
 	test_grid.update()
 	update_path()
 	is_ready = true
 
 func update_path():
-	# NOTE: If we don't await, the function keeps going while get_needed_nodes() is waiting for nodes and throws an error
-	await ensure_needed_nodes()
-	
 	#BB: could/should this be async?
 	path = pathing_grid.get_point_path(path_start_cell, path_end_cell)
-	for enemy in enemy_parent.get_children():
-		# NOTE: The wave generator is a child of the enemy parent node
-		if not enemy is Enemy:
-			continue
-		if not enemy.alive:
-			continue
+	
+	# If we're in the editor, of COURSE we won't be able to get needed nodes and things will break.
+	if not Engine.is_editor_hint():
+		# NOTE: If we don't await, the function keeps going while get_needed_nodes() is waiting for nodes and throws an error
+		await ensure_needed_nodes()
 		
-		# BB: Does GDScript have a default convention for naming callbacks? _on_path_changed?
-		enemy.update_path()
+		for enemy in enemy_parent.get_children():
+			# NOTE: The wave generator is a child of the enemy parent node
+			if not enemy is Enemy:
+				continue
+			if not enemy.alive:
+				continue
+			
+			# BB: Does GDScript have a default convention for naming callbacks? _on_path_changed?
+			enemy.update_path()
 
 """Checks whether a tower placed at a certain position would outright prevent pathfinding."""
 # NOTE: Also automatically returns false if an enemy is inside that tile since that would also technically invalidate the path.
@@ -90,6 +99,7 @@ func is_tower_cell_valid(tower_cell: Vector2i):
 		return false
 	if test_grid.is_point_solid(tower_cell):
 		return false
+	
 	await ensure_needed_nodes()
 	
 	test_grid.set_point_solid(tower_cell, true)
