@@ -1,5 +1,4 @@
 class_name WaveGenerator
-# BB: Should this even be a node? Or should it be a disconnected script to match NavGrid?
 extends RefCounted
 
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -47,7 +46,6 @@ func summon_wave():
 """Ensures we have the two nodes we need for logic"""
 func ensure_needed_nodes():
 	# I have to do shenanigans here because this is a disconnected script and not a Node2D
-	# BB: Should we just suck it up and make this a node?
 	var scene_root: Window = Engine.get_main_loop().root
 	if not scene_root.is_node_ready():
 		# Wait for the scenetree to get set up.

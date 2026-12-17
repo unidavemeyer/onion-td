@@ -147,18 +147,18 @@ func get_unique_path(starting_cell: Vector2i):
 	#BB: should we have a less expensive option?
 	return pathing_grid.get_point_path(starting_cell, path_end_cell)
 
-func disable_cell(cell_position: Vector2i):
+func disable_cell(cell: Vector2i):
 	# NOTE: Solid = true means non-navigable
 	# NOTE: We don't want to run update() since that resets tile data
-	pathing_grid.set_point_solid(cell_position, true)
-	test_grid.set_point_solid(cell_position, true)
+	pathing_grid.set_point_solid(cell, true)
+	test_grid.set_point_solid(cell, true)
 	update_path()
 
-func enable_cell(cell_position: Vector2i):
+func enable_cell(cell: Vector2i):
 	# NOTE: Solid = true means non-navigable
 	# NOTE: We don't want to run update() since that resets tile data
-	pathing_grid.set_point_solid(cell_position, false)
-	test_grid.set_point_solid(cell_position, false)
+	pathing_grid.set_point_solid(cell, false)
+	test_grid.set_point_solid(cell, false)
 	update_path()
 
 """Ensures we have the two nodes we need for logic"""
