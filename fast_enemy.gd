@@ -7,5 +7,5 @@ func var_setup():
 	self.hp = max_hp
 	self.radius = 6
 	self.frames = preload("res://assets/test_cookie.tres")
-	self.point_cost = 2
+	self.point_cost = Constants.fast_enemy_points
 	self.bounty = Constants.fast_enemy_bounty

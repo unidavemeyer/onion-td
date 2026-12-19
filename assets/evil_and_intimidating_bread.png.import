@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://tvxj3pg47ilo"
-path="res://.godot/imported/evil-and-intimidating-bread.png-25ea7b5eb6f00596857cb58d7d53ab9e.ctex"
+uid="uid://bwx7mtutma3o"
+path="res://.godot/imported/evil_and_intimidating_bread.png-85670a4e068086a3417a3e04b2fb7322.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/evil-and-intimidating-bread.png"
-dest_files=["res://.godot/imported/evil-and-intimidating-bread.png-25ea7b5eb6f00596857cb58d7d53ab9e.ctex"]
+source_file="res://assets/evil_and_intimidating_bread.png"
+dest_files=["res://.godot/imported/evil_and_intimidating_bread.png-85670a4e068086a3417a3e04b2fb7322.ctex"]
 
 [params]
 

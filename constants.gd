@@ -23,3 +23,10 @@ static var super_speedy_bounty: int = 3
 static var big_bread_bounty: int = 3
 static var layer_cake_bounty: int = 2
 static var layer_cake_shorten_bounty: int = 1
+
+#Enemy generation costs
+static var bread_slice_points: int = 1
+static var fast_enemy_points: int = 1
+static var super_speedy_points: int = 2
+static var big_bread_points: int = 3
+static var layer_cake_points: int = 2

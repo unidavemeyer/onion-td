@@ -5,7 +5,7 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 var wave: Array[Enemy] = []
 #BB: can we refernce just the classes or just constructers instead of instances?
-var enemies: Array[Enemy] = [BreadSlice.new(), FastEnemy.new()]
+var enemies: Array[GDScript] = [BreadSlice  , FastEnemy]
 
 var spawning_delay: float = 0.5
 
@@ -21,17 +21,18 @@ func generate_wave(points: int):
 	await ensure_needed_nodes()
 	
 	while points > 0:
-		var enemy = enemies[rng.randi_range(0, len(enemies)-1)]
-		enemy.global_position = maps_parent.get_pixel_position(spawn_cell)
+		var enemy_type = enemies[rng.randi_range(0, len(enemies)-1)]
+		
 		#BB: if this turns out to be expensive when we have more enemies, perhaps ordering all
 			#enemies in terms of value and having it check one earlier in the list upon a fail
 			#would be more efficient (or remove the if)
-		if enemy.point_cost <= points:
-			wave.append(enemy.duplicate())
-			points -= enemy.point_cost
-	
+		if 0 <= points:
+			var enemy = enemy_type.new()
+			enemy.global_position = maps_parent.get_pixel_position(spawn_cell)
+			wave.append(enemy)
+			points -= 1
+			
 	summon_wave()
-
 func summon_wave():
 	# NOTE: this also guards us against trying to initiate wave summoning without needed nodes by ensuring generate_wave has been run
 	if len(wave) < 1:

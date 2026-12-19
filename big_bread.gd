@@ -7,7 +7,7 @@ func var_setup():
 	self.hp = max_hp
 	self.radius = 10
 	self.frames = preload("res://assets/big_bread.tres")
-	self.point_cost = 1
+	self.point_cost = Constants.big_bread_points
 	self.bounty = Constants.big_bread_bounty
 	
 func die():

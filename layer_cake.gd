@@ -10,7 +10,7 @@ func var_setup():
 	self.hp = max_hp
 	self.radius = 10
 	self.frames = preload("res://assets/chocolate_cake.tres")
-	self.point_cost = 1
+	self.point_cost = Constants.layer_cake_points
 	self.bounty = Constants.layer_cake_bounty
 
 func take_damage(damage: DamageParams):

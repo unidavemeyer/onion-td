@@ -1,20 +1,20 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://dee18de0du455"]
 
-[ext_resource type="Texture2D" uid="uid://tvxj3pg47ilo" path="res://assets/evil-and-intimidating-bread.png" id="1_k5igj"]
+[ext_resource type="Texture2D" uid="uid://bwx7mtutma3o" path="res://assets/evil_and_intimidating_bread.png" id="1_a0mvj"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_73hl5"]
-atlas = ExtResource("1_k5igj")
+[sub_resource type="AtlasTexture" id="AtlasTexture_fp7m8"]
+atlas = ExtResource("1_a0mvj")
 region = Rect2(16, 0, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6olik"]
-atlas = ExtResource("1_k5igj")
+[sub_resource type="AtlasTexture" id="AtlasTexture_jlif5"]
+atlas = ExtResource("1_a0mvj")
 region = Rect2(0, 0, 16, 16)
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_73hl5")
+"texture": SubResource("AtlasTexture_fp7m8")
 }],
 "loop": 1,
 "name": &"death",
@@ -22,7 +22,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6olik")
+"texture": SubResource("AtlasTexture_jlif5")
 }],
 "loop": 1,
 "name": &"idle",

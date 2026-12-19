@@ -9,7 +9,7 @@ func var_setup():
 	self.hp = max_hp
 	self.radius = 10
 	self.frames = preload("res://assets/speedy_mint.tres")
-	self.point_cost = 3
+	self.point_cost = Constants.super_speedy_points
 	self.bounty = Constants.super_speedy_bounty
 
 #BB: might be a little fragile, but it works for now
